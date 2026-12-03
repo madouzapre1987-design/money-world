@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes revenus - MONEY WORLD</title>
+<style>
+body{font-family:Arial;background:#f4f7ff;padding:20px;text-align:center}
+h1{color:#1746a2}
+.card{background:white;padding:20px;border-radius:15px;margin-top:20px}
+input{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#1746a2;color:white;padding:13px;border:0;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>🌍 MONEY WORLD</h1>
+<div class="card">
+<h2>💰 Mes revenus</h2>
+<input id="montant" type="number" placeholder="Montant en FCFA">
+<input id="description" type="text" placeholder="Description du revenu">
+<button onclick="ajouter()">Enregistrer</button>
+<h3 id="total">Total : 0 FCFA</h3>
+<ul id="liste"></ul>
+</div>
+<script>
+let revenus=JSON.parse(localStorage.getItem("revenus")||"[]");
+function afficher(){
+let total=0;
+document.getElementById("liste").innerHTML="";
+revenus.forEach(r=>{
+total+=r.montant;
+let li=document.createElement("li");
+li.textContent=r.description+" : "+r.montant+" FCFA";
+document.getElementById("liste").appendChild(li);
+});
+document.getElementById("total").textContent="Total : "+total+" FCFA";
+}
+function ajouter(){
+let montant=Number(document.getElementById("montant").value);
+let description=document.getElementById("description").value;
+if(montant<=0||!description){alert("Remplis les deux champs");return;}
+revenus.push({montant,description});
+localStorage.setItem("revenus",JSON.stringify(revenus));
+document.getElementById("montant").value="";
+document.getElementById("description").value="";
+afficher();
+}
+afficher();
+</script>
+</body>
+</html>

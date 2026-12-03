@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MONEY WORLD</title>
-
 <style>
 body {
 font-family: Arial;
@@ -36,9 +34,12 @@ border-radius: 8px;
 margin: 5px;
 }
 #solde {font-size: 28px;color: green;}
+.operation {
+border-bottom: 1px solid #ddd;
+padding: 10px;
+}
 </style>
 </head>
-
 <body>
 
 <h1>🌍 MONEY WORLD</h1>
@@ -51,12 +52,14 @@ margin: 5px;
 
 <div class="card">
 <h2>💰 Ajouter un revenu</h2>
+<input id="nomRevenu" placeholder="Nom du revenu">
 <input id="revenu" type="number" placeholder="Montant en FCFA">
 <button onclick="ajouter('revenu')">Enregistrer</button>
 </div>
 
 <div class="card">
 <h2>💸 Ajouter une dépense</h2>
+<input id="nomDepense" placeholder="Nom de la dépense">
 <input id="depense" type="number" placeholder="Montant en FCFA">
 <button onclick="ajouter('depense')">Enregistrer</button>
 </div>
@@ -78,7 +81,14 @@ let historique = "";
 operations.forEach(op => {
 solde += op.type === "revenu" ? op.montant : -op.montant;
 
-historique += `<p>${op.type === "revenu" ? "💰" : "💸"} ${op.type} : ${op.montant.toLocaleString("fr-FR")} FCFA</p>`;
+historique += `
+<div class="operation">
+<strong>${op.type === "revenu" ? "💰" : "💸"} ${op.nom || op.type}</strong>
+<br>
+${op.montant.toLocaleString("fr-FR")} FCFA
+<br>
+<small>${op.date || ""}</small>
+</div>`;
 });
 
 document.getElementById("solde").textContent =
@@ -90,21 +100,30 @@ historique || "Aucune opération";
 
 function ajouter(type) {
 let champ = document.getElementById(type);
-let montant = Number(champ.value);
+let nomChamp = document.getElementById(
+type === "revenu" ? "nomRevenu" : "nomDepense"
+);
 
-if (!Number.isFinite(montant) || montant <= 0) {
-alert("Entre un montant valide.");
+let montant = Number(champ.value);
+let nom = nomChamp.value.trim();
+
+if (!Number.isFinite(montant) || montant <= 0 || !nom) {
+alert("Entre un nom et un montant valide.");
 return;
 }
 
 operations.push({
 type: type,
-montant: montant
+nom: nom,
+montant: montant,
+date: new Date().toLocaleDateString("fr-FR")
 });
 
 localStorage.setItem("moneyWorld", JSON.stringify(operations));
 
 champ.value = "";
+nomChamp.value = "";
+
 afficher();
 alert("Enregistrement réussi !");
 }

@@ -4,57 +4,68 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MONEY WORLD</title>
+
 <style>
 body {
-font-family: Arial;
-background: #f4f7ff;
-padding: 20px;
-text-align: center;
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  margin: 0;
+  padding: 15px;
+  text-align: center;
 }
 h1 { color: #1746a2; }
 .card {
-background: white;
-padding: 20px;
-border-radius: 15px;
-margin-top: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+  box-shadow: 0 2px 8px #ddd;
 }
 input {
-width: 85%;
-padding: 12px;
-margin: 8px;
-border: 1px solid #ccc;
-border-radius: 8px;
+  width: 90%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 button {
-background: #1746a2;
-color: white;
-padding: 13px;
-border: none;
-border-radius: 8px;
-margin: 5px;
+  background: #1746a2;
+  color: white;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  margin: 5px;
+  font-size: 16px;
 }
-#solde {font-size: 28px;color: green;}
+#solde {
+  color: green;
+  font-size: 28px;
+}
 .operation {
-border-bottom: 1px solid #ddd;
-padding: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
 }
+small { color: #666; }
 </style>
 </head>
+
 <body>
 
 <h1>🌍 MONEY WORLD</h1>
 <p>Votre gestion financière intelligente</p>
 
 <div class="card">
-<h2>Mon solde</h2>
-<h2 id="solde">0 FCFA</h2>
+<h2>💳 Mon solde</h2>
+<h2 id="solde">50 000 FCFA</h2>
 </div>
 
 <div class="card">
 <h2>💰 Ajouter un revenu</h2>
 <input id="nomRevenu" placeholder="Nom du revenu">
 <input id="revenu" type="number" placeholder="Montant en FCFA">
-<button  onclick="ajouter('revenu')">Enregistrer</button>
+<button onclick="ajouter('revenu')">Enregistrer</button>
 </div>
 
 <div class="card">
@@ -65,40 +76,67 @@ padding: 10px;
 </div>
 
 <div class="card">
-<h2>📊 Historique</h2>
-<div id="historique"></div>
+<h2>📊 Mon bilan</h2>
+<p>Revenus : <strong id="totalRevenus">0 FCFA</strong></p>
+<p>Dépenses : <strong id="totalDepenses">0 FCFA</strong></p>
+<p>Solde : <strong id="bilanSolde">50 000 FCFA</strong></p>
+</div>
+
+<div class="card">
+<h2>📋 Historique</h2>
+<div id="historique">Aucune opération</div>
 </div>
 
 <script>
+
 let operations = JSON.parse(
-localStorage.getItem("moneyWorld") || "[]"
+localStorage.getItem("moneyWorldV2") || "[]"
 );
 
+const soldeInitial = 50000;
+
+function formater(nombre) {
+return nombre.toLocaleString("fr-FR") + " FCFA";
+}
+
 function afficher() {
-let solde = 0;
+let revenus = 0;
+let depenses = 0;
+
 let historique = "";
 
 operations.forEach(op => {
-solde += op.type === "revenu" ? op.montant : -op.montant;
+
+if(op.type === "revenu") {
+revenus += op.montant;
+} else {
+depenses += op.montant;
+}
 
 historique += `
 <div class="operation">
-<strong>${op.type === "revenu" ? "💰" : "💸"} ${op.nom || op.type}</strong>
+<strong>${op.type === "revenu" ? "💰" : "💸"} ${op.nom}</strong>
 <br>
-${op.montant.toLocaleString("fr-FR")} FCFA
+${formater(op.montant)}
 <br>
-<small>${op.date || ""}</small>
-</div>`;
+<small>${op.date}</small>
+</div>
+`;
 });
 
-document.getElementById("solde").textContent =
-solde.toLocaleString("fr-FR") + " FCFA";
+let solde = soldeInitial + revenus - depenses;
+
+document.getElementById("solde").textContent = formater(solde);
+document.getElementById("totalRevenus").textContent = formater(revenus);
+document.getElementById("totalDepenses").textContent = formater(depenses);
+document.getElementById("bilanSolde").textContent = formater(solde);
 
 document.getElementById("historique").innerHTML =
 historique || "Aucune opération";
 }
 
 function ajouter(type) {
+
 let champ = document.getElementById(type);
 let nomChamp = document.getElementById(
 type === "revenu" ? "nomRevenu" : "nomDepense"
@@ -107,28 +145,41 @@ type === "revenu" ? "nomRevenu" : "nomDepense"
 let montant = Number(champ.value);
 let nom = nomChamp.value.trim();
 
-if (!Number.isFinite(montant) || montant <= 0 || !nom) {
+if(!nom || !Number.isFinite(montant) || montant <= 0) {
 alert("Entre un nom et un montant valide.");
 return;
+}
+
+if(type === "depense") {
+let solde = soldeInitial + operations.reduce((total, op) => {
+return total + (op.type === "revenu" ? op.montant : -op.montant);
+}, 0);
+
+if(montant > solde) {
+alert("Solde insuffisant !");
+return;
+}
 }
 
 operations.push({
 type: type,
 nom: nom,
 montant: montant,
-date: new Date().toLocaleDateString("fr-FR")
+date: new Date().toLocaleString("fr-FR")
 });
 
-localStorage.setItem("moneyWorld", JSON.stringify(operations));
+localStorage.setItem("moneyWorldV2", JSON.stringify(operations));
 
 champ.value = "";
 nomChamp.value = "";
 
 afficher();
-alert("Enregistrement réussi !");
+
+alert("Opération enregistrée avec succès !");
 }
 
 afficher();
+
 </script>
 
 </body>

@@ -279,6 +279,23 @@ alert("Modification enregistrée !");
 
 function obtenirDate(date){
 
+if(!date) return null;
+
+let morceaux = String(date).split("/");
+
+if(morceaux.length === 3){
+return new Date(
+Number(morceaux[2]),
+Number(morceaux[1])-1,
+Number(morceaux[0])
+);
+}
+
+let d = new Date(date);
+
+return Number.isNaN(d.getTime()) ? null : d;
+}
+
 let d = new Date(date);
 
 if(!Number.isNaN(d.getTime())){

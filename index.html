@@ -114,7 +114,13 @@ margin-top:10px;
 <p>Solde : <strong id="bilan">50 000 FCFA</strong></p>
 </div>
 
-<div class="card">
+<div class="card"><div class="card">
+<h2>📅 Bilan mensuel</h2>
+<p>Mois : <strong id="moisActuel"></strong></p>
+<p>Revenus du mois : <strong id="revenusMois">0 FCFA</strong></p>
+<p>Dépenses du mois : <strong id="depensesMois">0 FCFA</strong></p>
+<p>Solde du mois : <strong id="soldeMois">0 FCFA</strong></p>
+</div>
 <h2>📈 Graphique financier</h2>
 
 <p>💰 Revenus : <strong id="montantGraphiqueRevenu">0 FCFA</strong></p>
@@ -254,7 +260,34 @@ revenus+=Number(op.montant);
 }else{
 depenses+=Number(op.montant);
 }
+});let revenusMois = 0;
+let depensesMois = 0;
+
+let maintenant = new Date();
+let mois = maintenant.getMonth();
+let annee = maintenant.getFullYear();
+
+operations.forEach(op => {
+let morceaux = op.date.split("/");
+let jourOperation = Number(morceaux[0]);
+let moisOperation = Number(morceaux[1]) - 1;
+let anneeOperation = Number(morceaux[2]);
+
+if(moisOperation === mois && anneeOperation === annee){
+if(op.type === "revenu"){
+revenusMois += Number(op.montant);
+}else{
+depensesMois += Number(op.montant);
+}
+}
 });
+
+document.getElementById("moisActuel").textContent =
+maintenant.toLocaleDateString("fr-FR", {month:"long", year:"numeric"});
+
+document.getElementById("revenusMois").textContent = formater(revenusMois);
+document.getElementById("depensesMois").textContent = formater(depensesMois);
+document.getElementById("soldeMois").textContent = formater(revenusMois - depensesMois);
 
 let solde=soldeInitial+revenus-depenses;
 

@@ -7,6 +7,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 font-family:Arial,sans-serif;
 background:#f0f4fa;
@@ -14,6 +15,7 @@ margin:0;
 padding:15px;
 color:#222;
 }
+
 header{
 background:#1746a2;
 color:white;
@@ -21,6 +23,7 @@ padding:20px;
 border-radius:15px;
 text-align:center;
 }
+
 .card{
 background:white;
 padding:20px;
@@ -28,13 +31,16 @@ margin-top:15px;
 border-radius:15px;
 box-shadow:0 2px 8px #ddd;
 }
+
 h2{color:#1746a2}
+
 .solde{
 font-size:30px;
 font-weight:bold;
 color:#159447;
 text-align:center;
 }
+
 input,button{
 width:100%;
 padding:13px;
@@ -42,15 +48,20 @@ margin-top:10px;
 border-radius:8px;
 font-size:16px;
 }
+
 input{border:1px solid #ccc}
+
 button{
 border:none;
 background:#1746a2;
 color:white;
 font-weight:bold;
+cursor:pointer;
 }
+
 .revenu{background:#159447}
 .depense{background:#d93636}
+
 .barre{
 height:22px;
 border-radius:15px;
@@ -58,26 +69,31 @@ margin-top:8px;
 background:#eee;
 overflow:hidden;
 }
+
 .progression{
 height:22px;
 width:0%;
 border-radius:15px;
+transition:width .3s;
 }
+
 .vert{background:#159447}
 .rouge{background:#d93636}
+
 .operation{
 padding:12px;
 border-bottom:1px solid #ddd;
 }
+
 .supprimer{
-display:block;
-width:100%;
 background:#d93636;
-color:white;
-padding:12px;
-font-size:14px;
-margin-top:10px;
 }
+
+.modifier{
+background:#1746a2;
+}
+
+small{color:#666}
 </style>
 </head>
 
@@ -114,21 +130,25 @@ margin-top:10px;
 <p>Solde : <strong id="bilan">50 000 FCFA</strong></p>
 </div>
 
-<div class="card"><div class="card">
+<div class="card">
 <h2>📅 Bilan mensuel</h2>
 <p>Mois : <strong id="moisActuel"></strong></p>
 <p>Revenus du mois : <strong id="revenusMois">0 FCFA</strong></p>
 <p>Dépenses du mois : <strong id="depensesMois">0 FCFA</strong></p>
 <p>Solde du mois : <strong id="soldeMois">0 FCFA</strong></p>
 </div>
+
+<div class="card">
 <h2>📈 Graphique financier</h2>
 
 <p>💰 Revenus : <strong id="montantGraphiqueRevenu">0 FCFA</strong></p>
+
 <div class="barre">
 <div class="progression vert" id="barreRevenu"></div>
 </div>
 
 <p>💸 Dépenses : <strong id="montantGraphiqueDepense">0 FCFA</strong></p>
+
 <div class="barre">
 <div class="progression rouge" id="barreDepense"></div>
 </div>
@@ -143,12 +163,29 @@ margin-top:10px;
 
 const soldeInitial = 50000;
 
-let operations = JSON.parse(
+let operations = [];
+
+try {
+operations = JSON.parse(
 localStorage.getItem("moneyWorldOperations") || "[]"
 );
 
+if(!Array.isArray(operations)){
+operations = [];
+}
+} catch(e) {
+operations = [];
+}
+
 function formater(n){
 return Number(n).toLocaleString("fr-FR")+" FCFA";
+}
+
+function sauvegarder(){
+localStorage.setItem(
+"moneyWorldOperations",
+JSON.stringify(operations)
+);
 }
 
 function ajouter(type){
@@ -164,7 +201,7 @@ type==="revenu" ? "nomRevenu" : "nomDepense"
 let montant = Number(montantInput.value);
 let nom = nomInput.value.trim();
 
-if(!montant || montant<=0){
+if(!Number.isFinite(montant) || montant<=0){
 alert("Entre un montant valide.");
 return;
 }
@@ -178,7 +215,7 @@ operations.push({
 type:type,
 montant:montant,
 nom:nom,
-date:new Date().toLocaleDateString("fr-FR")
+date:new Date().toISOString()
 });
 
 sauvegarder();
@@ -191,62 +228,75 @@ afficher();
 alert("Opération enregistrée avec succès !");
 }
 
-function sauvegarder(){
-localStorage.setItem(
-"moneyWorldOperations",
-JSON.stringify(operations)
-);
-}
-
 function supprimer(index){
+
 if(confirm("Supprimer cette opération ?")){
+
 operations.splice(index,1);
+
 sauvegarder();
+
 afficher();
+
+alert("Opération supprimée !");
 }
 }
 
 function modifier(index){
+
 let op = operations[index];
 
-let nouveauNom = prompt("Modifier la description :", op.nom);
-if(nouveauNom === null || nouveauNom.trim() === "") return;
+let nouveauNom = prompt(
+"Modifier la description :",
+op.nom
+);
 
-let nouveauMontant = prompt("Modifier le montant :", op.montant);
-if(nouveauMontant === null || nouveauMontant.trim() === "" || Number(nouveauMontant) <= 0) return;
+if(nouveauNom === null || nouveauNom.trim() === ""){
+return;
+}
+
+let nouveauMontant = prompt(
+"Modifier le montant :",
+op.montant
+);
+
+if(nouveauMontant === null ||
+!Number.isFinite(Number(nouveauMontant)) ||
+Number(nouveauMontant)<=0){
+alert("Montant invalide.");
+return;
+}
 
 op.nom = nouveauNom.trim();
 op.montant = Number(nouveauMontant);
 
 sauvegarder();
-afficher();
-alert("Modification enregistrée !");
-}{function modifier(index){
 
-let op = operations[index];
-
-let nouveauNom = prompt("Modifier la description :", op.nom);
-
-if(nouveauNom === null || nouveauNom.trim() === "") return;
-
-let nouveauMontant = prompt("Modifier le montant :", op.montant);
-
-if(nouveauMontant === null || Number(nouveauMontant) <= 0) return;
-
-op.nom = nouveauNom.trim();
-op.montant = Number(nouveauMontant);
-
-sauvegarder();
 afficher();
 
 alert("Modification enregistrée !");
 }
 
-if(confirm("Supprimer cette opération ?")){
-operations.splice(index,1);
-sauvegarder();
-afficher();
+function obtenirDate(date){
+
+let d = new Date(date);
+
+if(!Number.isNaN(d.getTime())){
+return d;
 }
+
+// Compatibilité avec les anciennes dates JJ/MM/AAAA
+let morceaux = String(date).split("/");
+
+if(morceaux.length===3){
+return new Date(
+Number(morceaux[2]),
+Number(morceaux[1])-1,
+Number(morceaux[0])
+);
+}
+
+return null;
 }
 
 function afficher(){
@@ -254,50 +304,75 @@ function afficher(){
 let revenus=0;
 let depenses=0;
 
+let revenusMois=0;
+let depensesMois=0;
+
+let maintenant=new Date();
+
+let mois=maintenant.getMonth();
+let annee=maintenant.getFullYear();
+
 operations.forEach(op=>{
+
+let montant=Number(op.montant);
+
+if(!Number.isFinite(montant)) return;
+
 if(op.type==="revenu"){
-revenus+=Number(op.montant);
-}else{
-depenses+=Number(op.montant);
+revenus+=montant;
+}else if(op.type==="depense"){
+depenses+=montant;
 }
-});let revenusMois = 0;
-let depensesMois = 0;
 
-let maintenant = new Date();
-let mois = maintenant.getMonth();
-let annee = maintenant.getFullYear();
+let dateOperation=obtenirDate(op.date);
 
-operations.forEach(op => {
-let morceaux = op.date.split("/");
-let jourOperation = Number(morceaux[0]);
-let moisOperation = Number(morceaux[1]) - 1;
-let anneeOperation = Number(morceaux[2]);
+if(dateOperation &&
+dateOperation.getMonth()===mois &&
+dateOperation.getFullYear()===annee){
 
-if(moisOperation === mois && anneeOperation === annee){
-if(op.type === "revenu"){
-revenusMois += Number(op.montant);
-}else{
-depensesMois += Number(op.montant);
+if(op.type==="revenu"){
+revenusMois+=montant;
+}else if(op.type==="depense"){
+depensesMois+=montant;
 }
 }
+
 });
-
-document.getElementById("moisActuel").textContent =
-maintenant.toLocaleDateString("fr-FR", {month:"long", year:"numeric"});
-
-document.getElementById("revenusMois").textContent = formater(revenusMois);
-document.getElementById("depensesMois").textContent = formater(depensesMois);
-document.getElementById("soldeMois").textContent = formater(revenusMois - depensesMois);
 
 let solde=soldeInitial+revenus-depenses;
 
-document.getElementById("solde").textContent=formater(solde);
-document.getElementById("revenus").textContent=formater(revenus);
-document.getElementById("depenses").textContent=formater(depenses);
-document.getElementById("bilan").textContent=formater(solde);
+document.getElementById("moisActuel").textContent=
+maintenant.toLocaleDateString("fr-FR",{
+month:"long",
+year:"numeric"
+});
 
-document.getElementById("montantGraphiqueRevenu").textContent=formater(revenus);
-document.getElementById("montantGraphiqueDepense").textContent=formater(depenses);
+document.getElementById("revenusMois").textContent=
+formater(revenusMois);
+
+document.getElementById("depensesMois").textContent=
+formater(depensesMois);
+
+document.getElementById("soldeMois").textContent=
+formater(revenusMois-depensesMois);
+
+document.getElementById("solde").textContent=
+formater(solde);
+
+document.getElementById("revenus").textContent=
+formater(revenus);
+
+document.getElementById("depenses").textContent=
+formater(depenses);
+
+document.getElementById("bilan").textContent=
+formater(solde);
+
+document.getElementById("montantGraphiqueRevenu").textContent=
+formater(revenus);
+
+document.getElementById("montantGraphiqueDepense").textContent=
+formater(depenses);
 
 let total=revenus+depenses;
 
@@ -312,8 +387,10 @@ let historique=document.getElementById("historique");
 historique.innerHTML="";
 
 if(operations.length===0){
+
 historique.textContent="Aucune opération";
 
+return;
 }
 
 operations.forEach((op,index)=>{
@@ -322,32 +399,54 @@ let div=document.createElement("div");
 div.className="operation";
 
 let titre=document.createElement("strong");
-titre.textContent=(op.type==="revenu"?"💰 ":"💸 ")+op.nom;
+
+titre.textContent=
+(op.type==="revenu"?"💰 ":"💸 ")+op.nom;
 
 let montant=document.createElement("p");
-montant.textContent=(op.type==="revenu"?"+ ":"- ")+formater(op.montant);
+
+montant.textContent=
+(op.type==="revenu"?"+ ":"- ")+formater(op.montant);
 
 let date=document.createElement("small");
-date.textContent=op.date;
+
+let dateOperation=obtenirDate(op.date);
+
+date.textContent=dateOperation
+? dateOperation.toLocaleDateString("fr-FR")
+: String(op.date);
 
 let boutonModifier=document.createElement("button");
+
+boutonModifier.className="modifier";
 boutonModifier.textContent="✏️ Modifier";
-boutonModifier.style.background="#1746a2";
+
 boutonModifier.onclick=()=>modifier(index);
 
-let bouton=document.createElement("button");
-bouton.className="supprimer";
-bouton.textContent="🗑️ Supprimer";
-bouton.onclick=()=>supprimer(index);
+let boutonSupprimer=document.createElement("button");
 
-div.append(titre,montant,date,boutonModifier,bouton);
+boutonSupprimer.className="supprimer";
+boutonSupprimer.textContent="🗑️ Supprimer";
+
+boutonSupprimer.onclick=()=>supprimer(index);
+
+div.append(
+titre,
+montant,
+date,
+boutonModifier,
+boutonSupprimer
+);
+
 historique.appendChild(div);
 
 });
+
 }
 
 afficher();
 
 </script>
+
 </body>
-</html>  
+</html>

@@ -134,7 +134,10 @@ button {
 <p>Revenus du mois : <strong id="revenusMois">0 FCFA</strong></p>
 <p>Dépenses du mois : <strong id="depensesMois">0 FCFA</strong></p>
 </div>
-
+<div class="carte">
+<h2>📄 Rapport financier</h2>
+<button onclick="exporterPDF()">Télécharger mon bilan PDF</button>
+</div>
 <div class="carte">
 <h2>📋 Historique</h2>
 <div id="historique">Aucune opération</div>
@@ -147,7 +150,32 @@ const SOLDE_INITIAL = 50000;
 const CLE = "moneyWorldOperations";
 
 let operations = [];
+function exporterPDF() {
+  const contenu = `
+    MONEY WORLD
+    RAPPORT FINANCIER
 
+    Solde : ${document.getElementById("solde").textContent}
+    Revenus : ${document.getElementById("revenus").textContent}
+    Dépenses : ${document.getElementById("depenses").textContent}
+
+    Date : ${new Date().toLocaleDateString("fr-FR")}
+  `;
+
+  const fenetre = window.open("", "_blank");
+
+  fenetre.document.write(`
+    <html>
+    <head><title>Rapport MONEY WORLD</title></head>
+    <body style="font-family:Arial;padding:25px">
+      <pre>${contenu}</pre>
+      <button onclick="window.print()">Télécharger en PDF</button>
+    </body>
+    </html>
+  `);
+
+  fenetre.document.close();
+}
 function charger() {
   try {
     operations = JSON.parse(localStorage.getItem(CLE)) || [];

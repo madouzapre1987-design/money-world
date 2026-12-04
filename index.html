@@ -51,19 +51,29 @@ font-weight:bold;
 }
 .revenu{background:#159447}
 .depense{background:#d93636}
-.ligne{
-height:16px;
-border-radius:10px;
-margin:10px 0;
+.barre{
+height:22px;
+border-radius:15px;
+margin-top:8px;
+background:#eee;
+overflow:hidden;
+}
+.progression{
+height:22px;
+width:0%;
+border-radius:15px;
 }
 .vert{background:#159447}
 .rouge{background:#d93636}
 .operation{
 padding:12px;
 border-bottom:1px solid #ddd;
-text-align:left;
 }
-.petit{font-size:13px;color:#777}
+.supprimer{
+background:#d93636;
+padding:7px;
+font-size:13px;
+}
 </style>
 </head>
 
@@ -102,10 +112,16 @@ text-align:left;
 
 <div class="card">
 <h2>📈 Graphique financier</h2>
-<p>💰 Revenus</p>
-<div class="ligne vert" id="barreRevenu"></div>
-<p>💸 Dépenses</p>
-<div class="ligne rouge" id="barreDepense"></div>
+
+<p>💰 Revenus : <strong id="montantGraphiqueRevenu">0 FCFA</strong></p>
+<div class="barre">
+<div class="progression vert" id="barreRevenu"></div>
+</div>
+
+<p>💸 Dépenses : <strong id="montantGraphiqueDepense">0 FCFA</strong></p>
+<div class="barre">
+<div class="progression rouge" id="barreDepense"></div>
+</div>
 </div>
 
 <div class="card">
@@ -113,13 +129,9 @@ text-align:left;
 <div id="historique">Aucune opération</div>
 </div>
 
-<p class="petit" style="text-align:center">
-🌍 MONEY WORLD — Gérez votre argent intelligemment.
-</p>
-
 <script>
 
-let soldeInitial = 50000;
+const soldeInitial = 50000;
 
 let operations = JSON.parse(
 localStorage.getItem("moneyWorldOperations") || "[]"
@@ -132,17 +144,17 @@ return Number(n).toLocaleString("fr-FR")+" FCFA";
 function ajouter(type){
 
 let montantInput = document.getElementById(
-type === "revenu" ? "montantRevenu" : "montantDepense"
+type==="revenu" ? "montantRevenu" : "montantDepense"
 );
 
 let nomInput = document.getElementById(
-type === "revenu" ? "nomRevenu" : "nomDepense"
+type==="revenu" ? "nomRevenu" : "nomDepense"
 );
 
 let montant = Number(montantInput.value);
 let nom = nomInput.value.trim();
 
-if(!montant || montant <= 0){
+if(!montant || montant<=0){
 alert("Entre un montant valide.");
 return;
 }
@@ -167,7 +179,6 @@ nomInput.value="";
 afficher();
 
 alert("Opération enregistrée avec succès !");
-
 }
 
 function sauvegarder(){
@@ -177,73 +188,82 @@ JSON.stringify(operations)
 );
 }
 
+function supprimer(index){
+
+if(confirm("Supprimer cette opération ?")){
+operations.splice(index,1);
+sauvegarder();
+afficher();
+}
+}
+
 function afficher(){
 
-let revenus = 0;
-let depenses = 0;
+let revenus=0;
+let depenses=0;
 
 operations.forEach(op=>{
 if(op.type==="revenu"){
-revenus += op.montant;
+revenus+=Number(op.montant);
 }else{
-depenses += op.montant;
+depenses+=Number(op.montant);
 }
 });
 
-let solde = soldeInitial + revenus - depenses;
+let solde=soldeInitial+revenus-depenses;
 
 document.getElementById("solde").textContent=formater(solde);
 document.getElementById("revenus").textContent=formater(revenus);
 document.getElementById("depenses").textContent=formater(depenses);
 document.getElementById("bilan").textContent=formater(solde);
 
-let total = revenus + depenses;
+document.getElementById("montantGraphiqueRevenu").textContent=formater(revenus);
+document.getElementById("montantGraphiqueDepense").textContent=formater(depenses);
 
-document.getElementById("barreRevenu").style.width =
+let total=revenus+depenses;
+
+document.getElementById("barreRevenu").style.width=
 (total ? revenus/total*100 : 0)+"%";
 
-document.getElementById("barreDepense").style.width =
+document.getElementById("barreDepense").style.width=
 (total ? depenses/total*100 : 0)+"%";
 
 let historique=document.getElementById("historique");
 
-if(operations.length===0){
-historique.textContent="Aucune opération";
-}else{
-
 historique.innerHTML="";
 
-[...operations].reverse().forEach(op=>{
+if(operations.length===0){
+historique.textContent="Aucune opération";
+return;
+}
+
+operations.forEach((op,index)=>{
 
 let div=document.createElement("div");
 div.className="operation";
 
-let signe=op.type==="revenu" ? "+" : "-";
-let couleur=op.type==="revenu" ? "green" : "red";
-
 let titre=document.createElement("strong");
-titre.style.color=couleur;
-titre.textContent=(op.type==="revenu" ? "💰 " : "💸 ")+op.nom;
+titre.textContent=(op.type==="revenu"?"💰 ":"💸 ")+op.nom;
 
 let montant=document.createElement("p");
-montant.textContent=signe+" "+formater(op.montant);
-montant.style.color=couleur;
+montant.textContent=(op.type==="revenu"?"+ ":"- ")+formater(op.montant);
 
 let date=document.createElement("small");
 date.textContent=op.date;
 
-div.append(titre,montant,date);
+let bouton=document.createElement("button");
+bouton.className="supprimer";
+bouton.textContent="🗑️ Supprimer";
+bouton.onclick=()=>supprimer(index);
+
+div.append(titre,montant,date,bouton);
 historique.appendChild(div);
 
 });
-
-}
-
 }
 
 afficher();
 
 </script>
-
 </body>
 </html>

@@ -48,6 +48,11 @@ button {
   text-align: left;
 }
 small { color: #666; }
+.delete {
+  background: #c62828;
+  padding: 8px 12px;
+  font-size: 14px;
+}
 </style>
 </head>
 
@@ -102,10 +107,9 @@ return nombre.toLocaleString("fr-FR") + " FCFA";
 function afficher() {
 let revenus = 0;
 let depenses = 0;
-
 let historique = "";
 
-operations.forEach(op => {
+operations.forEach((op, index) => {
 
 if(op.type === "revenu") {
 revenus += op.montant;
@@ -120,6 +124,10 @@ historique += `
 ${formater(op.montant)}
 <br>
 <small>${op.date}</small>
+<br>
+<button class="delete" onclick="supprimer(${index})">
+Supprimer
+</button>
 </div>
 `;
 });
@@ -133,6 +141,18 @@ document.getElementById("bilanSolde").textContent = formater(solde);
 
 document.getElementById("historique").innerHTML =
 historique || "Aucune opération";
+}
+
+function supprimer(index) {
+if(!confirm("Veux-tu vraiment supprimer cette opération ?")) {
+return;
+}
+
+operations.splice(index, 1);
+
+localStorage.setItem("moneyWorldV2", JSON.stringify(operations));
+
+afficher();
 }
 
 function ajouter(type) {

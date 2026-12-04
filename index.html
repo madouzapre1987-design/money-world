@@ -22,7 +22,7 @@ h1 { color: #1746a2; }
   box-shadow: 0 2px 8px #ddd;
 }
 input {
-  width: 90%;
+  width: 95%;
   padding: 13px;
   margin: 8px 0;
   border: 1px solid #ccc;
@@ -48,10 +48,9 @@ button {
   text-align: left;
 }
 small { color: #666; }
-.delete {
+.supprimer {
   background: #c62828;
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: 9px 14px;
 }
 </style>
 </head>
@@ -101,101 +100,124 @@ localStorage.getItem("moneyWorldV2") || "[]"
 const soldeInitial = 50000;
 
 function formater(nombre) {
-return nombre.toLocaleString("fr-FR") + " FCFA";
+  return nombre.toLocaleString("fr-FR") + " FCFA";
+}
+
+function sauvegarder() {
+  localStorage.setItem(
+    "moneyWorldV2",
+    JSON.stringify(operations)
+  );
 }
 
 function afficher() {
-let revenus = 0;
-let depenses = 0;
-let historique = "";
+  let revenus = 0;
+  let depenses = 0;
 
-operations.forEach((op, index) => {
+  const historique = document.getElementById("historique");
+  historique.innerHTML = "";
 
-if(op.type === "revenu") {
-revenus += op.montant;
-} else {
-depenses += op.montant;
-}
+  operations.forEach((op, index) => {
+    if (op.type === "revenu") {
+      revenus += op.montant;
+    } else {
+      depenses += op.montant;
+    }
 
-historique += `
-<div class="operation">
-<strong>${op.type === "revenu" ? "💰" : "💸"} ${op.nom}</strong>
-<br>
-${formater(op.montant)}
-<br>
-<small>${op.date}</small>
-<br>
-<button class="delete" onclick="supprimer(${index})">
-Supprimer
-</button>
-</div>
-`;
-});
+    const bloc = document.createElement("div");
+    bloc.className = "operation";
 
-let solde = soldeInitial + revenus - depenses;
+    const nom = document.createElement("strong");
+    nom.textContent =
+      (op.type === "revenu" ? "💰 " : "💸 ") + op.nom;
 
-document.getElementById("solde").textContent = formater(solde);
-document.getElementById("totalRevenus").textContent = formater(revenus);
-document.getElementById("totalDepenses").textContent = formater(depenses);
-document.getElementById("bilanSolde").textContent = formater(solde);
+    const montant = document.createElement("p");
+    montant.textContent = formater(op.montant);
 
-document.getElementById("historique").innerHTML =
-historique || "Aucune opération";
-}
+    const date = document.createElement("small");
+    date.textContent = op.date;
 
-function supprimer(index) {
-if(!confirm("Veux-tu vraiment supprimer cette opération ?")) {
-return;
-}
+    const bouton = document.createElement("button");
+    bouton.className = "supprimer";
+    bouton.textContent = "🗑️ Supprimer";
+    bouton.onclick = function() {
+      supprimer(index);
+    };
 
-operations.splice(index, 1);
+    bloc.appendChild(nom);
+    bloc.appendChild(montant);
+    bloc.appendChild(date);
+    bloc.appendChild(document.createElement("br"));
+    bloc.appendChild(bouton);
 
-localStorage.setItem("moneyWorldV2", JSON.stringify(operations));
+    historique.appendChild(bloc);
+  });
 
-afficher();
+  if (operations.length === 0) {
+    historique.textContent = "Aucune opération";
+  }
+
+  const solde = soldeInitial + revenus - depenses;
+
+  document.getElementById("solde").textContent = formater(solde);
+  document.getElementById("totalRevenus").textContent = formater(revenus);
+  document.getElementById("totalDepenses").textContent = formater(depenses);
+  document.getElementById("bilanSolde").textContent = formater(solde);
 }
 
 function ajouter(type) {
+  const champ = document.getElementById(type);
 
-let champ = document.getElementById(type);
-let nomChamp = document.getElementById(
-type === "revenu" ? "nomRevenu" : "nomDepense"
-);
+  const nomChamp = document.getElementById(
+    type === "revenu" ? "nomRevenu" : "nomDepense"
+  );
 
-let montant = Number(champ.value);
-let nom = nomChamp.value.trim();
+  const montant = Number(champ.value);
+  const nom = nomChamp.value.trim();
 
-if(!nom || !Number.isFinite(montant) || montant <= 0) {
-alert("Entre un nom et un montant valide.");
-return;
+  if (!nom || !Number.isFinite(montant) || montant <= 0) {
+    alert("Entre un nom et un montant valide.");
+    return;
+  }
+
+  const soldeActuel = soldeInitial + operations.reduce(
+    (total, op) => total +
+    (op.type === "revenu" ? op.montant : -op.montant), 0
+  );
+
+  if (type === "depense" && montant > soldeActuel) {
+    alert("Solde insuffisant !");
+    return;
+  }
+
+  operations.push({
+    type: type,
+    nom: nom,
+    montant: montant,
+    date: new Date().toLocaleString("fr-FR")
+  });
+
+  sauvegarder();
+
+  champ.value = "";
+  nomChamp.value = "";
+
+  afficher();
+
+  alert("Opération enregistrée !");
 }
 
-if(type === "depense") {
-let solde = soldeInitial + operations.reduce((total, op) => {
-return total + (op.type === "revenu" ? op.montant : -op.montant);
-}, 0);
+function supprimer(index) {
+  if (!confirm("Veux-tu vraiment supprimer cette opération ?")) {
+    return;
+  }
 
-if(montant > solde) {
-alert("Solde insuffisant !");
-return;
-}
-}
+  operations.splice(index, 1);
 
-operations.push({
-type: type,
-nom: nom,
-montant: montant,
-date: new Date().toLocaleString("fr-FR")
-});
+  sauvegarder();
+  afficher();
 
-localStorage.setItem("moneyWorldV2", JSON.stringify(operations));
-
-champ.value = "";
-nomChamp.value = "";
-
-afficher();
-
-alert("Opération enregistrée avec succès !");
+  alert("Opération supprimée !");
 }
 
 afficher();

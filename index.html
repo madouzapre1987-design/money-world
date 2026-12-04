@@ -213,47 +213,10 @@ function charger() {
   }
 }
 
+
 function sauvegarder() {
   localStorage.setItem(CLE, JSON.stringify(operations));
 }
-
-function formater(nombre) {
-  return Number(nombre).toLocaleString("fr-FR") + " FCFA";
-}
-
-function ajouter(type) {
-  let montantInput;
-  let nomInput;
-
-  if (type === "revenu") {
-    montantInput = document.getElementById("montantRevenu");
-    nomInput = document.getElementById("nomRevenu");
-  } else {
-    montantInput = document.getElementById("montantDepense");
-    nomInput = document.getElementById("nomDepense");
-  }
-
-  const montant = Number(montantInput.value);
-  const nom = nomInput.value.trim();
-
-  if (!montant || montant <= 0 || !nom) {
-    alert("Entre un montant valide et une description.");
-    return;
-  }
-
-  operations.push({
-    type: type,
-    montant: montant,
-    nom: nom,
-    date: new Date().toISOString()
-  });
-
-  sauvegarder();
-
-  montantInput.value = "";
-  nomInput.value = "";
-
-  afficher();
   alert("Opération enregistrée !");
 }
 

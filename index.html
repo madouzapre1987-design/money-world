@@ -192,7 +192,30 @@ JSON.stringify(operations)
 );
 }
 
-function supprimer(index){function modifier(index){
+function supprimer(index){
+if(confirm("Supprimer cette opération ?")){
+operations.splice(index,1);
+sauvegarder();
+afficher();
+}
+}
+
+function modifier(index){
+let op = operations[index];
+
+let nouveauNom = prompt("Modifier la description :", op.nom);
+if(nouveauNom === null || nouveauNom.trim() === "") return;
+
+let nouveauMontant = prompt("Modifier le montant :", op.montant);
+if(nouveauMontant === null || nouveauMontant.trim() === "" || Number(nouveauMontant) <= 0) return;
+
+op.nom = nouveauNom.trim();
+op.montant = Number(nouveauMontant);
+
+sauvegarder();
+afficher();
+alert("Modification enregistrée !");
+}{function modifier(index){
 
 let op = operations[index];
 

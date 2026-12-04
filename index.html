@@ -192,7 +192,26 @@ JSON.stringify(operations)
 );
 }
 
-function supprimer(index){
+function supprimer(index){function modifier(index){
+
+let op = operations[index];
+
+let nouveauNom = prompt("Modifier la description :", op.nom);
+
+if(nouveauNom === null || nouveauNom.trim() === "") return;
+
+let nouveauMontant = prompt("Modifier le montant :", op.montant);
+
+if(nouveauMontant === null || Number(nouveauMontant) <= 0) return;
+
+op.nom = nouveauNom.trim();
+op.montant = Number(nouveauMontant);
+
+sauvegarder();
+afficher();
+
+alert("Modification enregistrée !");
+}
 
 if(confirm("Supprimer cette opération ?")){
 operations.splice(index,1);
@@ -255,12 +274,17 @@ montant.textContent=(op.type==="revenu"?"+ ":"- ")+formater(op.montant);
 let date=document.createElement("small");
 date.textContent=op.date;
 
+let boutonModifier=document.createElement("button");
+boutonModifier.textContent="✏️ Modifier";
+boutonModifier.style.background="#1746a2";
+boutonModifier.onclick=()=>modifier(index);
+
 let bouton=document.createElement("button");
 bouton.className="supprimer";
 bouton.textContent="🗑️ Supprimer";
 bouton.onclick=()=>supprimer(index);
 
-div.append(titre,montant,date,bouton);
+div.append(titre,montant,date,boutonModifier,bouton);
 historique.appendChild(div);
 
 });

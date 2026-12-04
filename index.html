@@ -166,7 +166,13 @@ function afficher() {
   const solde = soldeInitial + revenus - depenses;
 
   document.getElementById("solde").textContent = formater(solde);
-  document.getElementById("totalRevenus").textContent = formater(revenus);
+ const maximumGraphique = Math.max(revenus, depenses, 1);
+
+document.getElementById("barRevenus").style.width =
+  (revenus / maximumGraphique * 100) + "%";
+
+document.getElementById("barDepenses").style.width =
+  (depenses / maximumGraphique * 100) + "%"; document.getElementById("totalRevenus").textContent = formater(revenus);
   document.getElementById("totalDepenses").textContent = formater(depenses);
   document.getElementById("bilanSolde").textContent = formater(solde);
 }

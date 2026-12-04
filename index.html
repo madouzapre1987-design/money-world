@@ -154,6 +154,30 @@ const SOLDE_INITIAL = 50000;
 const CLE = "moneyWorldOperations";
 
 let operations = [];
+function sauvegarderFichier() {
+  const sauvegarde = {
+    soldeInitial: SOLDE_INITIAL,
+    operations: operations,
+    dateSauvegarde: new Date().toISOString()
+  };
+
+  const fichier = new Blob(
+    [JSON.stringify(sauvegarde, null, 2)],
+    { type: "application/json" }
+  );
+
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(fichier);
+  lien.download = "MONEY-WORLD-SAUVEGARDE.json";
+
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+
+  URL.revokeObjectURL(lien.href);
+
+  alert("Sauvegarde téléchargée avec succès !");
+}
 function exporterPDF() {
   const contenu = `
     MONEY WORLD

@@ -251,7 +251,7 @@ let nouveauNom = prompt(
 op.nom
 );
 
-if(nouveauNom === null || nouveauNom.trim() === ""){
+if(nouveauNom === null || nouveauNom.ktrim() === ""){
 return;
 }
 
@@ -284,39 +284,19 @@ if(!date) return null;
 let morceaux = String(date).split("/");
 
 if(morceaux.length === 3){
-return new Date(
-Number(morceaux[2]),
-Number(morceaux[1])-1,
-Number(morceaux[0])
-);
+
+let jour = Number(morceaux[0]);
+let mois = Number(morceaux[1])-1;
+let annee = Number(morceaux[2]);
+
+return new Date(annee, mois, jour);
 }
 
 let d = new Date(date);
 
 return Number.isNaN(d.getTime()) ? null : d;
+
 }
-
-let d = new Date(date);
-
-if(!Number.isNaN(d.getTime())){
-return d;
-}
-
-// Compatibilité avec les anciennes dates JJ/MM/AAAA
-let morceaux = String(date).split("/");
-
-if(morceaux.length===3){
-return new Date(
-Number(morceaux[2]),
-Number(morceaux[1])-1,
-Number(morceaux[0])
-);
-}
-
-return null;
-}
-
-function afficher(){
 
 let revenus=0;
 let depenses=0;

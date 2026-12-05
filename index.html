@@ -158,9 +158,20 @@ Votre gestion financière intelligente
 
 <div class="carte">
 <h2>💾 Sauvegarde des données</h2>
+
 <button onclick="sauvegarderFichier()">
 Télécharger ma sauvegarde
 </button>
+
+<input type="file" id="fichierSauvegarde"
+accept=".json,application/json"
+style="display:none"
+onchange="restaurerSauvegarde(event)">
+
+<button onclick="document.getElementById('fichierSauvegarde').click()">
+📥 Restaurer ma sauvegarde
+</button>
+
 </div>
 
 <div class="carte">

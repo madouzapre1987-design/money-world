@@ -413,7 +413,11 @@ function afficher() {
 
     const date = document.createElement("small");
 
-    date.textContent = new Date(operation.date).toLocaleDateString("fr-FR");
+date.textContent = new Date(operation.date).toLocaleDateString("fr-FR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+});
 
     const boutonModifier = document.createElement("button");
 

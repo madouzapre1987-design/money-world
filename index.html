@@ -525,6 +525,29 @@ function restaurerSauvegarde(event) {
 
   lecteur.readAsText(fichier);
 }
+function verifierCodePIN() {
+    let code = localStorage.getItem("moneyworld_pin");
+
+    if (!code) {
+        code = prompt("Crée ton code secret à 4 chiffres :");
+
+        if (!/^\d{4}$/.test(code || "")) {
+            alert("Le code doit contenir 4 chiffres.");
+            return verifierCodePIN();
+        }
+
+        localStorage.setItem("moneyworld_pin", code);
+        alert("Code secret créé avec succès !");
+        return;
+    }
+
+    let entree = prompt("🔐 Entre ton code secret MONEY WORLD :");
+
+    if (entree !== code) {
+        alert("Code incorrect !");
+        verifierCodePIN();
+    }
+}
 function exporterPDF() {
 
   const contenu = `

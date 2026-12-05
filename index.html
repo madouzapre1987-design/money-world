@@ -591,9 +591,11 @@ document.getElementById("moisActuel").value =
   new Date().getFullYear() + "-" +
   String(new Date().getMonth() + 1).padStart(2, "0");
 
-charger();
-afficher();
 
+if (verifierCodePIN()) {
+    charger();
+    afficher();
+}
 </script>
 
 </body>

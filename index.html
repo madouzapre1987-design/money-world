@@ -532,20 +532,24 @@ function verifierCodePIN() {
         code = prompt("Crée ton code secret à 4 chiffres :");
 
         if (!/^\d{4}$/.test(code || "")) {
-            alert("Le code doit contenir 4 chiffres.");
+            alert("Code invalide. Recommence.");
             return verifierCodePIN();
         }
 
         localStorage.setItem("moneyworld_pin", code);
-        alert("Code secret créé avec succès !");
-        return;
+        alert("Code secret créé !");
+        return true;
     }
 
     let entree = prompt("🔐 Entre ton code secret MONEY WORLD :");
 
-    if (entree !== code) {
-        alert("Code incorrect !");
-        verifierCodePIN();verifierCodePIN();
+    if (entree === code) {
+        return true;
+    }
+
+    alert("Code incorrect !");
+    return verifierCodePIN();
+}
     }
 
 }

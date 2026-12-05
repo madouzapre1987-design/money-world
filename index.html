@@ -479,7 +479,52 @@ function sauvegarderFichier() {
   setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
 
 }
+function restaurerSauvegarde(event) {
+  const fichier = event.target.files[0];
+  if (!fichier) return;
 
+  const lecteur = new FileReader();
+
+  lecteur.onload = function(e) {
+    try {
+      const donnees = JSON.parse(e.target.result);
+      const anciennesOperations = donnees.operations || donnees["opérations"];
+
+      if (!Array.isArray(anciennesOperations)) {
+        alert("Fichier de sauvegarde invalide.");
+        return;
+      }
+
+      if (!confirm("Restaurer cette sauvegarde ? Les opérations actuelles seront remplacées.")) {
+        event.target.value = "";
+        return;
+      }
+
+      const anciennes = operations;
+
+      operations = anciennesOperations.map(operation => ({
+        ...operation,
+        type: operation.type === "dépense" ? "depense" : operation.type
+      }));
+
+      if (!sauvegarder()) {
+        operations = anciennes;
+        event.target.value = "";
+        return;
+      }
+
+      afficher();
+      alert("Sauvegarde restaurée avec succès !");
+      event.target.value = "";
+
+    } catch (erreur) {
+      alert("Impossible de lire ce fichier de sauvegarde.");
+      event.target.value = "";
+    }
+  };
+
+  lecteur.readAsText(fichier);
+}
 function exporterPDF() {
 
   const contenu = `

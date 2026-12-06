@@ -107,8 +107,64 @@ color:#666;
 
 </style>
 </head>
+<section id="monProfil" style="padding:20px;background:#fff0f5;border-radius:15px;margin:15px;">
+<h2>❤️ Mon profil LoveWorld</h2>
 
+<input id="nomComplet" type="text" placeholder="Ton nom complet">
+
+<input id="dateNaissance" type="date">
+
+<input id="pays" type="text" placeholder="Ton pays">
+
+<input id="ville" type="text" placeholder="Ta ville">
+
+<select id="genre">
+<option value="">Choisir ton genre</option>
+<option value="Homme">Homme</option>
+<option value="Femme">Femme</option>
+</select>
+
+<textarea id="bio" placeholder="Présente-toi..."></textarea>
+
+<button onclick="enregistrerProfil()">Enregistrer mon profil ❤️</button>
+
+<p id="messageProfil"></p>
+</section>
+<script>
+async function enregistrerProfil() {
+
+  const { data: { user }, error: erreurUser } =
+    await client.auth.getUser();
+
+  if (erreurUser || !user) {
+    alert("Connecte-toi d'abord à LoveWorld.");
+    return;
+  }
+
+  const profil = {
+    id: user.id,
+    nom_complet: document.getElementById("nomComplet").value,
+    bio: document.getElementById("bio").value,
+    date_naissance: document.getElementById("dateNaissance").value || null,
+    pays: document.getElementById("pays").value,
+    ville: document.getElementById("ville").value,
+    genre: document.getElementById("genre").value
+  };
+
+  const { error } = await client
+    .from("profiles")
+    .upsert(profil);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+  } else {
+    document.getElementById("messageProfil").textContent =
+      "❤️ Ton profil est enregistré !";
+  }
+}
+</script>
 <body>
+
 
 <div class="container">
 

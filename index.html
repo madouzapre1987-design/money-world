@@ -17,64 +17,32 @@ padding:15px;
 color:#1e293b;
 }
 
-.container{
-max-width:650px;
-margin:auto;
-}
+.container{max-width:650px;margin:auto}
 
 .entete{
-background:linear-gradient(135deg,#087b50,#10a66b);
-color:white;
-padding:25px 18px;
-border-radius:20px;
-text-align:center;
-box-shadow:0 5px 15px #0002;
+background:linear-gradient(135deg,#064e3b,#10a66b);
+color:white;padding:25px 18px;
+border-radius:20px;text-align:center;
 }
 
-.entete h1{
-margin:0;
-font-size:27px;
-}
-
-.entete p{
-margin:10px 0 0;
-color:#e1ffed;
-}
+.entete h1{margin:0;font-size:27px}
+.entete p{color:#e1ffed}
 
 .carte{
-background:white;
-padding:18px;
-margin:15px 0;
+background:white;padding:18px;margin:15px 0;
 border-radius:16px;
 box-shadow:0 3px 12px #0000000d;
 }
 
-h2{
-font-size:19px;
-margin:0 0 15px;
-color:#1e293b;
-}
+h2{font-size:19px;margin:0 0 15px}
 
 .solde-carte{
-background:linear-gradient(135deg,#064e3b,#087b50);
-color:white;
-text-align:center;
+background:#087b50;color:white;text-align:center;
 }
 
-.solde-carte h2{
-color:white;
-}
+.solde-carte h2{color:white}
 
-.solde{
-font-size:30px;
-font-weight:bold;
-margin:15px 0 5px;
-}
-
-.solde-legende{
-font-size:13px;
-color:#d1fae5;
-}
+.solde{font-size:30px;font-weight:bold;margin:15px 0}
 
 .resume{
 display:grid;
@@ -83,162 +51,80 @@ gap:12px;
 }
 
 .resume-carte{
-padding:15px;
-border-radius:14px;
+padding:15px;border-radius:14px;
 background:#f0fdf4;
-border:1px solid #dcfce7;
 }
 
-.resume-carte.depenses-carte{
-background:#fff1f2;
-border-color:#ffe4e6;
-}
+.depenses-carte{background:#fff1f2}
 
-.resume-carte p{
-margin:0 0 9px;
-font-size:14px;
-color:#64748b;
-}
+.resume-carte p{font-size:14px;color:#64748b}
+.resume-carte strong{font-size:18px;color:#087b50}
+.depenses-carte strong{color:#dc2626}
 
-.resume-carte strong{
-font-size:19px;
-color:#087b50;
-}
-
-.resume-carte.depenses-carte strong{
-color:#dc2626;
-}
-
-input,button{
-width:100%;
-padding:13px;
-margin-top:9px;
-border-radius:10px;
-border:1px solid #cbd5e1;
+input,select,button{
+width:100%;padding:13px;margin-top:9px;
+border-radius:10px;border:1px solid #cbd5e1;
 font-size:16px;
-}
-
-input{
-background:white;
-color:#222;
 }
 
 button{
-border:none;
-color:white;
-background:#087b50;
-font-weight:bold;
-cursor:pointer;
+border:none;color:white;background:#087b50;
+font-weight:bold;cursor:pointer;
 }
 
-button:active{
-opacity:.8;
-}
-
-.depense,.supprimer{
-background:#dc3636;
-}
-
-.modifier{
-background:#2878c8;
-}
-
-.telecharger{
-background:#245bb5;
-}
+.depense,.supprimer{background:#dc3636}
+.modifier{background:#2878c8}
+.telecharger{background:#245bb5}
 
 .ligne{
-margin:12px 0;
-padding:14px;
-background:#f8fafc;
-border:1px solid #e2e8f0;
+margin:12px 0;padding:14px;
+background:#f8fafc;border:1px solid #e2e8f0;
 border-radius:12px;
 }
 
-.ligne p{
-margin:8px 0;
-}
+.ligne p{margin:8px 0}
 
-.ligne strong{
-overflow-wrap:anywhere;
-}
-
-.actions{
-display:flex;
-gap:8px;
-}
-
-.actions button{
-flex:1;
-font-size:13px;
-padding:11px 5px;
-}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;font-size:13px;padding:11px 5px}
 
 .barre{
-height:15px;
-background:#e2e8f0;
-border-radius:20px;
-overflow:hidden;
-margin:8px 0 17px;
+height:15px;background:#e2e8f0;
+border-radius:20px;overflow:hidden;margin:8px 0 17px;
 }
 
-.vert{
-height:100%;
-background:#16a05d;
-width:0%;
-transition:width .3s;
-}
+.vert{height:100%;background:#16a05d;width:0}
+.rouge{height:100%;background:#dc3636;width:0}
 
-.rouge{
-height:100%;
-background:#dc3636;
-width:0%;
-transition:width .3s;
-}
-
-small{
-display:block;
-margin:8px 0;
-color:#64748b;
-}
-
-.bilan p{
-font-size:16px;
-}
-
-hr{
-border:0;
-border-top:1px solid #e2e8f0;
-margin:15px 0;
-}
+hr{border:0;border-top:1px solid #e2e8f0;margin:15px 0}
 
 .resultat-mois{
-background:#f0fdf4;
-padding:12px;
-border-radius:10px;
-margin-top:12px;
+background:#f0fdf4;padding:12px;border-radius:10px;
 }
 
-.resultat-mois p{
-margin:8px 0;
+.categorie-ligne{
+padding:12px;margin:9px 0;
+background:#f8fafc;border-radius:10px;
 }
 
-footer{
-text-align:center;
-padding:22px 10px;
-color:#64748b;
-font-size:13px;
+.categorie-ligne strong{display:block;margin-bottom:7px}
+
+.categorie-barre{
+height:10px;background:#e2e8f0;
+border-radius:10px;overflow:hidden;
 }
 
-@media(max-width:380px){
-.solde{font-size:25px}
-.resume-carte strong{font-size:16px}
+.categorie-remplissage{
+height:100%;background:#087b50;width:0;
 }
+
+small{display:block;color:#64748b;margin:8px 0}
+
+footer{text-align:center;padding:22px;color:#64748b;font-size:13px}
+
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header class="entete">
@@ -249,62 +135,52 @@ font-size:13px;
 <section class="carte solde-carte">
 <h2>💳 Mon solde disponible</h2>
 <div class="solde" id="solde">50 000 FCFA</div>
-<div class="solde-legende">Votre argent disponible</div>
+Votre argent disponible
 </section>
 
 <section class="carte">
 <h2>📊 Vue d'ensemble</h2>
-
 <div class="resume">
-
 <div class="resume-carte">
 <p>💰 Total des revenus</p>
 <strong id="revenus">0 FCFA</strong>
 </div>
-
 <div class="resume-carte depenses-carte">
 <p>💸 Total des dépenses</p>
 <strong id="depenses">0 FCFA</strong>
 </div>
-
 </div>
-
 <hr>
-
 <p>Solde disponible :</p>
 <strong id="soldeBilan">50 000 FCFA</strong>
 </section>
 
 <section class="carte">
 <h2>💰 Ajouter un revenu</h2>
-
-<input id="montantRevenu"
-type="number"
-min="0.01"
-step="any"
-placeholder="Montant en FCFA">
-
-<input id="nomRevenu"
-type="text"
-placeholder="Description du revenu">
-
-<button onclick="ajouter('revenu')">
-+ Enregistrer le revenu
-</button>
+<input id="montantRevenu" type="number" min="0.01" step="any" placeholder="Montant en FCFA">
+<input id="nomRevenu" type="text" placeholder="Description du revenu">
+<button onclick="ajouter('revenu')">+ Enregistrer le revenu</button>
 </section>
 
 <section class="carte">
 <h2>💸 Ajouter une dépense</h2>
 
-<input id="montantDepense"
-type="number"
-min="0.01"
-step="any"
-placeholder="Montant en FCFA">
+<input id="montantDepense" type="number" min="0.01" step="any" placeholder="Montant en FCFA">
 
-<input id="nomDepense"
-type="text"
-placeholder="Description de la dépense">
+<input id="nomDepense" type="text" placeholder="Description de la dépense">
+
+<label for="categorieDepense">Choisir une catégorie :</label>
+<select id="categorieDepense">
+<option value="">Choisir une catégorie</option>
+<option value="Alimentation">🍚 Alimentation</option>
+<option value="Transport">🚕 Transport</option>
+<option value="Logement">🏠 Logement</option>
+<option value="Santé">🏥 Santé</option>
+<option value="Éducation">📚 Éducation</option>
+<option value="Factures">💡 Factures</option>
+<option value="Loisirs">🎮 Loisirs</option>
+<option value="Autre">📦 Autre</option>
+</select>
 
 <button class="depense" onclick="ajouter('depense')">
 − Enregistrer la dépense
@@ -313,175 +189,108 @@ placeholder="Description de la dépense">
 
 <section class="carte">
 <h2>📈 Graphique financier</h2>
-
 <p>💰 Revenus</p>
-<div class="barre">
-<div class="vert" id="barreRevenus"></div>
-</div>
-
+<div class="barre"><div class="vert" id="barreRevenus"></div></div>
 <p>💸 Dépenses</p>
-<div class="barre">
-<div class="rouge" id="barreDepenses"></div>
-</div>
+<div class="barre"><div class="rouge" id="barreDepenses"></div></div>
 </section>
 
 <section class="carte">
 <h2>📅 Bilan mensuel</h2>
-
 <label for="moisActuel">Choisir un mois :</label>
-
-<input type="month"
-id="moisActuel"
-onchange="afficher()">
-
+<input type="month" id="moisActuel" onchange="afficher()">
 <div class="resultat-mois">
-<p>Revenus du mois :
-<strong id="revenusMois">0 FCFA</strong>
-</p>
-
-<p>Dépenses du mois :
-<strong id="depensesMois">0 FCFA</strong>
-</p>
+<p>Revenus du mois : <strong id="revenusMois">0 FCFA</strong></p>
+<p>Dépenses du mois : <strong id="depensesMois">0 FCFA</strong></p>
 </div>
+</section>
+
+<section class="carte">
+<h2>🗂️ Dépenses par catégorie</h2>
+<div id="bilanCategories">Aucune dépense catégorisée.</div>
 </section>
 
 <section class="carte">
 <h2>📋 Historique des opérations</h2>
-
-<input
-type="search"
-id="recherche"
-placeholder="🔎 Rechercher une opération..."
-oninput="afficherHistorique()">
-
-<div id="historique">
-Aucune opération.
-</div>
+<input type="search" id="recherche" placeholder="🔎 Rechercher une opération..." oninput="afficherHistorique()">
+<div id="historique">Aucune opération.</div>
 </section>
 
 <section class="carte">
 <h2>💾 Sauvegarde des données</h2>
-
 <p>Télécharge tes données pour les conserver.</p>
-
-<button class="telecharger" onclick="sauvegarderFichier()">
-📥 Télécharger ma sauvegarde
-</button>
-
-<input
-type="file"
-id="fichierSauvegarde"
-accept=".json,application/json"
-style="display:none"
-onchange="restaurerSauvegarde(event)">
-
-<button onclick="document.getElementById('fichierSauvegarde').click()">
-📂 Restaurer ma sauvegarde
-</button>
+<button class="telecharger" onclick="sauvegarderFichier()">📥 Télécharger ma sauvegarde</button>
+<input type="file" id="fichierSauvegarde" accept=".json,application/json" style="display:none" onchange="restaurerSauvegarde(event)">
+<button onclick="document.getElementById('fichierSauvegarde').click()">📂 Restaurer ma sauvegarde</button>
 </section>
 
 <section class="carte">
 <h2>📄 Rapport financier</h2>
-
-<button class="telecharger" onclick="exporterPDF()">
-📄 Télécharger mon bilan PDF
-</button>
+<button class="telecharger" onclick="exporterPDF()">📄 Télécharger mon bilan PDF</button>
 </section>
 
-<footer>
-🌍 MONEY WORLD<br>
-La gestion intelligente de votre argent.
-</footer>
+<footer>🌍 MONEY WORLD<br>La gestion intelligente de votre argent.</footer>
 
 </div>
 
 <script>
-const SOLDE_INITIAL = 50000;
-const CLE = "moneyWorldOperations";
+const SOLDE_INITIAL=50000;
+const CLE="moneyWorldOperations";
+let operations=[];
 
-let operations = [];
-
-function formater(nombre){
-return Number(nombre).toLocaleString("fr-FR",{
-maximumFractionDigits:2
-})+" FCFA";
+function formater(n){
+return Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2})+" FCFA";
 }
 
 function normaliserOperation(op){
+if(!op || typeof op!=="object") throw new Error("Opération invalide");
 
-if(!op || typeof op !== "object"){
-throw new Error("Opération invalide");
-}
+const type=op.type==="dépense"?"depense":op.type;
+const montant=Number(op.montant);
 
-const type = op.type === "dépense" ? "depense" : op.type;
-const montant = Number(op.montant);
-
-if(!["revenu","depense"].includes(type)){
-throw new Error("Type invalide");
-}
-
-if(!Number.isFinite(montant) || montant <= 0){
-throw new Error("Montant invalide");
-}
-
-if(typeof op.nom !== "string"){
-throw new Error("Description invalide");
-}
+if(!["revenu","depense"].includes(type)) throw new Error("Type invalide");
+if(!Number.isFinite(montant)||montant<=0) throw new Error("Montant invalide");
+if(typeof op.nom!=="string") throw new Error("Description invalide");
 
 return {
-type:type,
-montant:montant,
+type,
+montant,
 nom:op.nom,
-date:op.date || new Date().toISOString()
+categorie:op.categorie||"",
+date:op.date||new Date().toISOString()
 };
 }
 
 function charger(){
-
 try{
-const donnees = localStorage.getItem(CLE);
-
-const liste = donnees ? JSON.parse(donnees) : [];
-
-if(!Array.isArray(liste)){
-throw new Error("Données invalides");
-}
-
-operations = liste.map(normaliserOperation);
-
+const donnees=localStorage.getItem(CLE);
+const liste=donnees?JSON.parse(donnees):[];
+if(!Array.isArray(liste)) throw new Error("Données invalides");
+operations=liste.map(normaliserOperation);
 }catch(e){
-
-operations = [];
-
-alert("Impossible de lire les anciennes données. Vérifie ta sauvegarde avant d'enregistrer de nouvelles opérations.");
+operations=[];
+alert("Impossible de lire les anciennes données. Vérifie ta sauvegarde avant de continuer.");
 }
 }
 
 function sauvegarder(){
-
 try{
 localStorage.setItem(CLE,JSON.stringify(operations));
 return true;
 }catch(e){
-alert("Erreur : impossible de sauvegarder les données.");
+alert("Impossible de sauvegarder les données.");
 return false;
 }
 }
 
 function ajouter(type){
+const montantChamp=document.getElementById(type==="revenu"?"montantRevenu":"montantDepense");
+const nomChamp=document.getElementById(type==="revenu"?"nomRevenu":"nomDepense");
 
-const champMontant = document.getElementById(
-type === "revenu" ? "montantRevenu" : "montantDepense"
-);
+const montant=Number(montantChamp.value);
+const nom=nomChamp.value.trim();
 
-const champNom = document.getElementById(
-type === "revenu" ? "nomRevenu" : "nomDepense"
-);
-
-const montant = Number(champMontant.value);
-const nom = champNom.value.trim();
-
-if(!champMontant.value || !Number.isFinite(montant) || montant <= 0){
+if(!montantChamp.value||!Number.isFinite(montant)||montant<=0){
 alert("Entre un montant valide.");
 return;
 }
@@ -491,10 +300,21 @@ alert("Entre une description.");
 return;
 }
 
+let categorie="";
+
+if(type==="depense"){
+categorie=document.getElementById("categorieDepense").value;
+if(!categorie){
+alert("Choisis une catégorie pour cette dépense.");
+return;
+}
+}
+
 operations.push({
-type:type,
-montant:montant,
-nom:nom,
+type,
+montant,
+nom,
+categorie,
 date:new Date().toISOString()
 });
 
@@ -503,63 +323,71 @@ operations.pop();
 return;
 }
 
-champMontant.value = "";
-champNom.value = "";
+montantChamp.value="";
+nomChamp.value="";
+
+if(type==="depense") document.getElementById("categorieDepense").value="";
 
 afficher();
-
 alert("Opération enregistrée avec succès !");
 }
 
 function supprimer(index){
+if(!confirm("Veux-tu supprimer cette opération ?"))return;
 
-if(!confirm("Veux-tu supprimer cette opération ?")){
-return;
-}
-
-const ancienne = operations.splice(index,1);
-
+const ancienne=operations.splice(index,1);
 if(!sauvegarder()){
 operations.splice(index,0,...ancienne);
 return;
 }
-
 afficher();
 }
 
 function modifier(index){
-
-const op = operations[index];
-
+const op=operations[index];
 if(!op)return;
 
-const montant = prompt("Nouveau montant :",op.montant);
+const montant=prompt("Nouveau montant :",op.montant);
+if(montant===null)return;
 
-if(montant === null)return;
-
-const nouveauMontant = Number(montant);
-
-if(!Number.isFinite(nouveauMontant) || nouveauMontant <= 0){
+const nouveauMontant=Number(montant);
+if(!Number.isFinite(nouveauMontant)||nouveauMontant<=0){
 alert("Montant invalide.");
 return;
 }
 
-const nom = prompt("Nouvelle description :",op.nom);
-
-if(nom === null)return;
-
+const nom=prompt("Nouvelle description :",op.nom);
+if(nom===null)return;
 if(!nom.trim()){
 alert("Description invalide.");
 return;
 }
 
-const ancienne = {...op};
+let categorie=op.categorie||"";
 
-op.montant = nouveauMontant;
-op.nom = nom.trim();
+if(op.type==="depense"){
+const choix=prompt(
+"Nouvelle catégorie :\n1 Alimentation\n2 Transport\n3 Logement\n4 Santé\n5 Éducation\n6 Factures\n7 Loisirs\n8 Autre",
+"8"
+);
+if(choix===null)return;
+
+const categories=["Alimentation","Transport","Logement","Santé","Éducation","Factures","Loisirs","Autre"];
+const numero=Number(choix);
+if(!Number.isInteger(numero)||numero<1||numero>8){
+alert("Catégorie invalide.");
+return;
+}
+categorie=categories[numero-1];
+}
+
+const ancienne={...op};
+op.montant=nouveauMontant;
+op.nom=nom.trim();
+op.categorie=categorie;
 
 if(!sauvegarder()){
-operations[index] = ancienne;
+operations[index]=ancienne;
 return;
 }
 
@@ -568,272 +396,257 @@ alert("Modification enregistrée !");
 }
 
 function afficher(){
-
-let revenus = 0;
-let depenses = 0;
+let revenus=0,depenses=0;
 
 operations.forEach(op=>{
-if(op.type === "revenu")revenus += Number(op.montant);
-if(op.type === "depense")depenses += Number(op.montant);
+if(op.type==="revenu")revenus+=op.montant;
+if(op.type==="depense")depenses+=op.montant;
 });
 
-const solde = SOLDE_INITIAL + revenus - depenses;
+const solde=SOLDE_INITIAL+revenus-depenses;
 
-document.getElementById("solde").textContent = formater(solde);
-document.getElementById("soldeBilan").textContent = formater(solde);
-document.getElementById("revenus").textContent = formater(revenus);
-document.getElementById("depenses").textContent = formater(depenses);
+document.getElementById("solde").textContent=formater(solde);
+document.getElementById("soldeBilan").textContent=formater(solde);
+document.getElementById("revenus").textContent=formater(revenus);
+document.getElementById("depenses").textContent=formater(depenses);
 
-const mois = document.getElementById("moisActuel").value;
-
-let revenusMois = 0;
-let depensesMois = 0;
+const mois=document.getElementById("moisActuel").value;
+let rm=0,dm=0;
 
 operations.forEach(op=>{
-
-const date = new Date(op.date);
-
+const date=new Date(op.date);
 if(isNaN(date.getTime()))return;
 
-const m = date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
-
-if(m === mois){
-if(op.type === "revenu")revenusMois += Number(op.montant);
-if(op.type === "depense")depensesMois += Number(op.montant);
+const m=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+if(m===mois){
+if(op.type==="revenu")rm+=op.montant;
+if(op.type==="depense")dm+=op.montant;
 }
 });
 
-document.getElementById("revenusMois").textContent = formater(revenusMois);
-document.getElementById("depensesMois").textContent = formater(depensesMois);
+document.getElementById("revenusMois").textContent=formater(rm);
+document.getElementById("depensesMois").textContent=formater(dm);
 
-const maximum = Math.max(revenus,depenses,1);
+const max=Math.max(revenus,depenses,1);
+document.getElementById("barreRevenus").style.width=(revenus/max*100)+"%";
+document.getElementById("barreDepenses").style.width=(depenses/max*100)+"%";
 
-document.getElementById("barreRevenus").style.width = (revenus/maximum*100)+"%";
-document.getElementById("barreDepenses").style.width = (depenses/maximum*100)+"%";
-
+afficherCategories();
 afficherHistorique();
 }
 
-function afficherHistorique(){
+function afficherCategories(){
+const zone=document.getElementById("bilanCategories");
+zone.innerHTML="";
 
-const historique = document.getElementById("historique");
-const recherche = document.getElementById("recherche").value.trim().toLowerCase();
+const totaux={};
 
-historique.innerHTML = "";
+operations.forEach(op=>{
+if(op.type!=="depense")return;
+const categorie=op.categorie||"Non classée";
+totaux[categorie]=(totaux[categorie]||0)+op.montant;
+});
 
-const liste = operations
-.map((op,index)=>({op,index}))
-.filter(item=>item.op.nom.toLowerCase().includes(recherche))
-.reverse();
-
-if(liste.length === 0){
-historique.textContent = operations.length === 0
-? "Aucune opération."
-: "Aucun résultat pour cette recherche.";
+const categories=Object.entries(totaux);
+if(categories.length===0){
+zone.textContent="Aucune dépense pour le moment.";
 return;
 }
 
-liste.forEach(item=>{
+const maximum=Math.max(...categories.map(c=>c[1]),1);
 
-const op = item.op;
-const index = item.index;
+categories.sort((a,b)=>b[1]-a[1]);
 
-const ligne = document.createElement("div");
-ligne.className = "ligne";
+categories.forEach(([nom,montant])=>{
+const ligne=document.createElement("div");
+ligne.className="categorie-ligne";
 
-const titre = document.createElement("strong");
-titre.textContent = (op.type === "revenu" ? "💰 Revenu : " : "💸 Dépense : ")+op.nom;
+const titre=document.createElement("strong");
+titre.textContent=nom+" : "+formater(montant);
 
-const montant = document.createElement("p");
-montant.textContent = formater(op.montant);
+const barre=document.createElement("div");
+barre.className="categorie-barre";
 
-const date = document.createElement("small");
-const d = new Date(op.date);
+const remplissage=document.createElement("div");
+remplissage.className="categorie-remplissage";
+remplissage.style.width=(montant/maximum*100)+"%";
 
-date.textContent = isNaN(d.getTime())
-? "Date inconnue"
-: d.toLocaleString("fr-FR");
+barre.appendChild(remplissage);
+ligne.append(titre,barre);
+zone.appendChild(ligne);
+});
+}
 
-const actions = document.createElement("div");
-actions.className = "actions";
+function afficherHistorique(){
+const zone=document.getElementById("historique");
+const recherche=document.getElementById("recherche").value.trim().toLowerCase();
+zone.innerHTML="";
 
-const boutonModifier = document.createElement("button");
-boutonModifier.className = "modifier";
-boutonModifier.textContent = "✏️ Modifier";
-boutonModifier.onclick = ()=>modifier(index);
+const liste=operations.map((op,index)=>({op,index}))
+.filter(x=>(x.op.nom+" "+(x.op.categorie||"")).toLowerCase().includes(recherche))
+.reverse();
 
-const boutonSupprimer = document.createElement("button");
-boutonSupprimer.className = "supprimer";
-boutonSupprimer.textContent = "🗑️ Supprimer";
-boutonSupprimer.onclick = ()=>supprimer(index);
+if(liste.length===0){
+zone.textContent=operations.length===0?"Aucune opération.":"Aucun résultat.";
+return;
+}
 
-actions.append(boutonModifier,boutonSupprimer);
-ligne.append(titre,montant,date,actions);
-historique.appendChild(ligne);
+liste.forEach(({op,index})=>{
+const ligne=document.createElement("div");
+ligne.className="ligne";
+
+const titre=document.createElement("strong");
+titre.textContent=(op.type==="revenu"?"💰 Revenu : ":"💸 Dépense : ")+op.nom;
+
+const montant=document.createElement("p");
+montant.textContent=formater(op.montant);
+
+const categorie=document.createElement("small");
+if(op.type==="depense"){
+categorie.textContent="Catégorie : "+(op.categorie||"Non classée");
+}
+
+const date=document.createElement("small");
+const d=new Date(op.date);
+date.textContent=isNaN(d.getTime())?"Date inconnue":d.toLocaleString("fr-FR");
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const b1=document.createElement("button");
+b1.className="modifier";
+b1.textContent="✏️ Modifier";
+b1.onclick=()=>modifier(index);
+
+const b2=document.createElement("button");
+b2.className="supprimer";
+b2.textContent="🗑️ Supprimer";
+b2.onclick=()=>supprimer(index);
+
+actions.append(b1,b2);
+ligne.append(titre,montant,categorie,date,actions);
+zone.appendChild(ligne);
 });
 }
 
 function sauvegarderFichier(){
-
-const donnees = {
+const donnees={
 soldeInitial:SOLDE_INITIAL,
 operations:operations,
 dateSauvegarde:new Date().toISOString()
 };
 
-const blob = new Blob(
-[JSON.stringify(donnees,null,2)],
-{type:"application/json"}
-);
-
-const url = URL.createObjectURL(blob);
-const lien = document.createElement("a");
-
-lien.href = url;
-lien.download = "MONEY-WORLD-SAUVEGARDE.json";
-
+const blob=new Blob([JSON.stringify(donnees,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const lien=document.createElement("a");
+lien.href=url;
+lien.download="MONEY-WORLD-SAUVEGARDE.json";
 document.body.appendChild(lien);
 lien.click();
 lien.remove();
-
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function restaurerSauvegarde(event){
-
-const fichier = event.target.files[0];
-
+const fichier=event.target.files[0];
 if(!fichier)return;
 
-const lecteur = new FileReader();
+const lecteur=new FileReader();
 
-lecteur.onload = function(e){
-
+lecteur.onload=function(e){
 try{
+const donnees=JSON.parse(e.target.result);
+const liste=Array.isArray(donnees)?donnees:(donnees.operations||donnees["opérations"]);
 
-const donnees = JSON.parse(e.target.result);
+if(!Array.isArray(liste))throw new Error("Sauvegarde invalide");
 
-const liste = Array.isArray(donnees)
-? donnees
-: donnees.operations || donnees["opérations"];
+const nouvelles=liste.map(normaliserOperation);
 
-if(!Array.isArray(liste)){
-throw new Error("Sauvegarde invalide");
-}
+if(!confirm("Remplacer les opérations actuelles par cette sauvegarde ?"))return;
 
-const nouvelles = liste.map(normaliserOperation);
-
-if(!confirm("Remplacer les opérations actuelles par cette sauvegarde ?")){
-return;
-}
-
-const anciennes = operations;
-operations = nouvelles;
+const anciennes=operations;
+operations=nouvelles;
 
 if(!sauvegarder()){
-operations = anciennes;
+operations=anciennes;
 return;
 }
 
 afficher();
 alert("Sauvegarde restaurée avec succès !");
-
 }catch(erreur){
 alert("Fichier de sauvegarde invalide.");
 }
-
 };
 
-lecteur.onerror = function(){
-alert("Impossible de lire ce fichier.");
-};
-
+lecteur.onerror=()=>alert("Impossible de lire ce fichier.");
 lecteur.readAsText(fichier);
-event.target.value = "";
+event.target.value="";
 }
 
 function exporterPDF(){
-
-let revenus = 0;
-let depenses = 0;
+let revenus=0,depenses=0;
 
 operations.forEach(op=>{
-if(op.type === "revenu")revenus += Number(op.montant);
-if(op.type === "depense")depenses += Number(op.montant);
+if(op.type==="revenu")revenus+=op.montant;
+if(op.type==="depense")depenses+=op.montant;
 });
 
-const solde = SOLDE_INITIAL + revenus - depenses;
-const fenetre = window.open("","_blank");
-
+const fenetre=window.open("","_blank");
 if(!fenetre){
 alert("Autorise les fenêtres pop-up pour télécharger le rapport.");
 return;
 }
 
-const contenu = fenetre.document.createElement("div");
+const doc=fenetre.document;
+const titre=doc.createElement("h1");
+titre.textContent="🌍 MONEY WORLD";
 
-const titre = fenetre.document.createElement("h1");
-titre.textContent = "🌍 MONEY WORLD";
+const sousTitre=doc.createElement("h2");
+sousTitre.textContent="RAPPORT FINANCIER";
 
-const sousTitre = fenetre.document.createElement("h2");
-sousTitre.textContent = "RAPPORT FINANCIER";
-
-const date = fenetre.document.createElement("p");
-date.textContent = "Date : "+new Date().toLocaleDateString("fr-FR");
-
-contenu.append(titre,sousTitre,date);
+const contenu=doc.createElement("div");
+contenu.append(titre,sousTitre);
 
 [
+"Date : "+new Date().toLocaleDateString("fr-FR"),
 "Solde initial : "+formater(SOLDE_INITIAL),
 "Total des revenus : "+formater(revenus),
 "Total des dépenses : "+formater(depenses),
-"Solde disponible : "+formater(solde)
-].forEach(texte=>{
-const p = fenetre.document.createElement("p");
-p.textContent = texte;
+"Solde disponible : "+formater(SOLDE_INITIAL+revenus-depenses)
+].forEach(t=>{
+const p=doc.createElement("p");
+p.textContent=t;
 contenu.appendChild(p);
 });
 
-const historiqueTitre = fenetre.document.createElement("h2");
-historiqueTitre.textContent = "Historique des opérations";
-contenu.appendChild(historiqueTitre);
+const h=doc.createElement("h2");
+h.textContent="Historique des opérations";
+contenu.appendChild(h);
 
 operations.forEach(op=>{
-const ligne = fenetre.document.createElement("p");
-ligne.textContent = (op.type === "revenu" ? "Revenu : " : "Dépense : ")
-+op.nom+" - "+formater(op.montant);
-contenu.appendChild(ligne);
+const p=doc.createElement("p");
+p.textContent=(op.type==="revenu"?"Revenu : ":"Dépense : ")+op.nom
++" - "+formater(op.montant)
++(op.categorie?" - "+op.categorie:"");
+contenu.appendChild(p);
 });
 
-const style = fenetre.document.createElement("style");
-style.textContent = `
-body{font-family:Arial;padding:25px;color:#222}
-h1{color:#087b50;text-align:center}
-h2{margin-top:25px}
-p{padding:8px;border-bottom:1px solid #ddd}
-@media print{body{padding:10px}}
-`;
-
-fenetre.document.head.appendChild(style);
-fenetre.document.body.appendChild(contenu);
-fenetre.document.title = "Rapport MONEY WORLD";
-
-fenetre.document.close();
-
-fenetre.onload = function(){
-fenetre.focus();
-fenetre.print();
-};
+const style=doc.createElement("style");
+style.textContent="body{font-family:Arial;padding:25px;color:#222}h1{color:#087b50;text-align:center}p{padding:8px;border-bottom:1px solid #ddd}";
+doc.head.appendChild(style);
+doc.body.appendChild(contenu);
+doc.title="Rapport MONEY WORLD";
+doc.close();
+fenetre.onload=()=>{fenetre.focus();fenetre.print();};
 }
 
-const maintenant = new Date();
-
-document.getElementById("moisActuel").value =
+const maintenant=new Date();
+document.getElementById("moisActuel").value=
 maintenant.getFullYear()+"-"+String(maintenant.getMonth()+1).padStart(2,"0");
 
 charger();
 afficher();
 </script>
-
 </body>
 </html>

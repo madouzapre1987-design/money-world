@@ -385,5 +385,191 @@ const montant = Number(nouveauMontant);
 
 if(!Number.isFinite(montant)||montant<=0){
 
-alert("M‹
+alert("M‹<div class="carte">
+<h2>📈 Graphique financier</h2>
+
+<p>💰 Revenus</p>
+<div class="barre">
+<div class="vert" id="barreRevenus"></div>
+</div>
+
+<p>💸 Dépenses</p>
+<div class="barre">
+<div class="rouge" id="barreDepenses"></div>
+</div>
+</div>
+
+<div class="carte">
+<h2>📅 Bilan mensuel</h2>
+
+<input type="month" id="moisActuel"
+onchange="afficher()">
+
+<p>Revenus : <strong id="revenusMois">0 FCFA</strong></p>
+
+<p>Dépenses : <strong id="depensesMois">0 FCFA</strong></p>
+</div>
+
+<div class="carte">
+<h2>💾 Sauvegarde des données</h2>
+
+<button onclick="sauvegarderFichier()">
+Télécharger ma sauvegarde
+</button>
+
+<input type="file" id="fichierSauvegarde"
+accept=".json,application/json"
+style="display:none"
+onchange="restaurerSauvegarde(event)">
+
+<button onclick="document.getElementById('fichierSauvegarde').click()">
+📥 Restaurer ma sauvegarde
+</button>
+</div>
+
+<div class="carte">
+<h2>📄 Rapport financier</h2>
+<button onclick="exporterPDF()">
+Télécharger mon bilan PDF
+</button>
+</div>
+
+<div class="carte">
+<h2>📋 Historique des opérations</h2>
+<div id="historique">Aucune opération</div>
+</div>
+
+</div>
+
+<script>
+
+const SOLDE_INITIAL = 50000;
+const CLE = "moneyWorldOperations";
+
+let operations = [];
+
+function formater(nombre){
+return Number(nombre).toLocaleString("fr-FR")+" FCFA";
+}
+
+function charger(){
+try{
+const donnees = localStorage.getItem(CLE);
+operations = donnees ? JSON.parse(donnees) : [];
+
+if(!Array.isArray(operations)){
+throw new Error("Données invalides");
+}
+
+operations = operations.map(op=>({
+...op,
+type:op.type==="dépense"?"depense":op.type
+}));
+
+}catch(e){
+alert("Erreur de lecture des anciennes données. Vérifie ta sauvegarde.");
+throw e;
+}
+}
+
+function sauvegarder(){
+try{
+localStorage.setItem(CLE,JSON.stringify(operations));
+return true;
+}catch(e){
+alert("Erreur de sauvegarde.");
+return false;
+}
+}
+
+function ajouter(type){
+
+const montantChamp=document.getElementById(
+type==="revenu"?"montantRevenu":"montantDepense"
+);
+
+const nomChamp=document.getElementById(
+type==="revenu"?"nomRevenu":"nomDepense"
+);
+
+const montant=Number(montantChamp.value);
+const nom=nomChamp.value.trim();
+
+if(!Number.isFinite(montant)||montant<=0){
+alert("Entre un montant valide.");
+return;
+}
+
+if(!nom){
+alert("Entre une description.");
+return;
+}
+
+operations.push({
+type:type,
+montant:montant,
+nom:nom,
+date:new Date().toISOString()
+});
+
+if(!sauvegarder()){
+operations.pop();
+return;
+}
+
+montantChamp.value="";
+nomChamp.value="";
+
+afficher();
+alert("Opération enregistrée !");
+}
+
+function supprimer(index){
+
+if(!confirm("Supprimer cette opération ?"))return;
+
+const ancienne=operations.splice(index,1);
+
+if(!sauvegarder()){
+operations.splice(index,0,...ancienne);
+return;
+}
+
+afficher();
+}
+
+function modifier(index){
+
+const op=operations[index];
+if(!op)return;
+
+const montant=prompt("Nouveau montant :",op.montant);
+if(montant===null)return;
+
+const nouveauMontant=Number(montant);
+
+if(!Number.isFinite(nouveauMontant)||nouveauMontant<=0){
+alert("Montant invalide.");
+return;
+}
+
+const nom=prompt("Nouvelle description :",op.nom);
+if(nom===null||!nom.trim()){
+alert("Description invalide.");
+return;
+}
+
+const ancien={...op};
+
+op.montant=nouveauMontant;
+op.nom=nom.trim();
+
+if(!sauvegarder()){
+operations[index]=ancien;
+return;
+}
+
+afficher();
+alert("Modification enregistrée !");
+}
   

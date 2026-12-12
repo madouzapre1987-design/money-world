@@ -204,7 +204,10 @@ Votre argent disponible
 <p>Dépenses du mois : <strong id="depensesMois">0 FCFA</strong></p>
 </div>
 </section>
-
+<section class="carte">
+<h2>📊 Dépenses du mois par catégorie</h2>
+<div id="categoriesMois">Aucune dépense ce mois-ci.</div>
+</section>
 <section class="carte">
 <h2>🗂️ Dépenses par catégorie</h2>
 <div id="bilanCategories">Aucune dépense catégorisée.</div>
@@ -432,6 +435,7 @@ document.getElementById("barreRevenus").style.width=(revenus/max*100)+"%";
 document.getElementById("barreDepenses").style.width=(depenses/max*100)+"%";
 
 afficherCategories();
+afficherCategoriesMois();
 afficherHistorique();
 }
 
@@ -476,7 +480,33 @@ ligne.append(titre,barre);
 zone.appendChild(ligne);
 });
 }
+function afficherCategoriesMois(){
+const zone=document.getElementById("categoriesMois");
+zone.innerHTML="";
+const mois=document.getElementById("moisActuel").value;
+const totaux={};
 
+operations.forEach(op=>{
+if(op.type!=="depense")return;
+const date=new Date(op.date);
+if(isNaN(date.getTime()))return;
+const cle=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+if(cle!==mois)return;
+const categorie=op.categorie||"Non classée";
+totaux[categorie]=(totaux[categorie]||0)+op.montant;
+});
+
+const liste=Object.entries(totaux).sort((a,b)=>b[1]-a[1]);
+if(liste.length===0){
+zone.textContent="Aucune dépense pour ce mois.";
+return;
+}
+liste.forEach(([nom,montant])=>{
+const p=document.createElement("p");
+p.textContent=nom+" : "+formater(montant);
+zone.appendChild(p);
+});
+}
 function afficherHistorique(){
 const zone=document.getElementById("historique");
 const recherche=document.getElementById("recherche").value.trim().toLowerCase();
@@ -619,11 +649,26 @@ const p=doc.createElement("p");
 p.textContent=t;
 contenu.appendChild(p);
 });
-
 const h=doc.createElement("h2");
+const catTitre=doc.createElement("h2");
+catTitre.textContent="Dépenses par catégorie";
+contenu.appendChild(catTitre);
+
+const totauxCategories={};
+operations.forEach(op=>{
+if(op.type!=="depense")return;
+const categorie=op.categorie||"Non classée";
+totauxCategories[categorie]=(totauxCategories[categorie]||0)+op.montant;
+});
+
+Object.entries(totauxCategories).sort((a,b)=>b[1]-a[1]).forEach(([nom,montant])=>{
+const p=doc.createElement("p");
+p.textContent=nom+" : "+formater(montant);
+contenu.appendChild(p);
+});
 h.textContent="Historique des opérations";
 contenu.appendChild(h);
-
+ 
 operations.forEach(op=>{
 const p=doc.createElement("p");
 p.textContent=(op.type==="revenu"?"Revenu : ":"Dépense : ")+op.nom

@@ -2,32 +2,64 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087b50">
+
+<title>MONEY WORLD</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f0f4fa;
+margin:0;
+padding:15px;
+color:#222;
+}
+
+.container{
+max-width:650px;
+margin:auto;
+}
+
 h1{
 text-align:center;
 color:#087b50;
 }
 
+h2{
+font-size:20px;
+}
+
+.sous-titre{
+text-align:center;
+color:#666;
+}
+
 .carte{
 background:white;
-padding:15px;
-margin:12px 0;
+padding:17px;
+margin:15px 0;
 border-radius:12px;
-box-shadow:0 2px 6px #ddd;
+box-shadow:0 2px 7px #ddd;
 }
 
 .solde{
 text-align:center;
-font-size:27px;
+font-size:29px;
 font-weight:bold;
 color:#087b50;
+margin:15px 0;
 }
 
 input,button{
 width:100%;
-padding:12px;
-margin-top:8px;
-border-radius:7px;
+padding:13px;
+margin-top:9px;
+border-radius:8px;
 border:1px solid #ccc;
 font-size:16px;
 }
@@ -48,17 +80,29 @@ background:#d93636;
 background:#2878c8;
 }
 
-.supprimer,.modifier{
-width:auto;
-padding:8px 12px;
-margin-right:5px;
+.telecharger{
+background:#245bb5;
 }
 
 .ligne{
-margin:10px 0;
-padding:12px;
+margin:12px 0;
+padding:13px;
 background:#f4f4f4;
-border-radius:8px;
+border-radius:9px;
+}
+
+.ligne p{
+margin:8px 0;
+}
+
+.actions{
+display:flex;
+gap:8px;
+}
+
+.actions button{
+flex:1;
+font-size:14px;
 }
 
 .barre{
@@ -66,7 +110,7 @@ height:18px;
 background:#eee;
 border-radius:10px;
 overflow:hidden;
-margin:8px 0;
+margin:8px 0 15px;
 }
 
 .vert{
@@ -87,20 +131,26 @@ margin:8px 0;
 color:#666;
 }
 
+.bilan p{
+font-size:16px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#777;
+font-size:13px;
+}
 </style>
 </head>
 
-<option value="">Choisir ton genre</option>
-<option value="Homme">Homme</option>
-<option value="Femme">Femme</opti
 <body>
-
 
 <div class="container">
 
 <h1>🌍 MONEY WORLD</h1>
 
-<p style="text-align:center">
+<p class="sous-titre">
 Votre gestion financière intelligente
 </p>
 
@@ -110,52 +160,72 @@ Votre gestion financière intelligente
 </div>
 
 <div class="carte">
+
 <h2>💰 Ajouter un revenu</h2>
 
-<input id="montantRevenu"
-type="number" min="1"
+<input
+id="montantRevenu"
+type="number"
+min="0.01"
+step="any"
 placeholder="Montant en FCFA">
 
-<input id="nomRevenu"
+<input
+id="nomRevenu"
 type="text"
 placeholder="Description du revenu">
 
 <button onclick="ajouter('revenu')">
-Enregistrer
+Enregistrer le revenu
 </button>
+
 </div>
 
 <div class="carte">
+
 <h2>💸 Ajouter une dépense</h2>
 
-<input id="montantDepense"
-type="number" min="1"
+<input
+id="montantDepense"
+type="number"
+min="0.01"
+step="any"
 placeholder="Montant en FCFA">
 
-<input id="nomDepense"
+<input
+id="nomDepense"
 type="text"
 placeholder="Description de la dépense">
 
 <button class="depense"
 onclick="ajouter('depense')">
-Enregistrer
+Enregistrer la dépense
 </button>
+
 </div>
 
-<div class="carte">
-<h2>📊 Mon bilan</h2>
+<div class="carte bilan">
+
+<h2>📊 Mon bilan financier</h2>
 
 <p>Revenus :
-<strong id="revenus">0 FCFA</strong></p>
+<strong id="revenus">0 FCFA</strong>
+</p>
 
 <p>Dépenses :
-<strong id="depenses">0 FCFA</strong></p>
+<strong id="depenses">0 FCFA</strong>
+</p>
 
-<p>Solde :
-<strong id="soldeBilan">50 000 FCFA</strong></p>
+<hr>
+
+<p>Solde disponible :
+<strong id="soldeBilan">50 000 FCFA</strong>
+</p>
+
 </div>
 
 <div class="carte">
+
 <h2>📈 Graphique financier</h2>
 
 <p>💰 Revenus</p>
@@ -169,66 +239,140 @@ Enregistrer
 <div class="barre">
 <div class="rouge" id="barreDepenses"></div>
 </div>
+
 </div>
 
 <div class="carte">
+
 <h2>📅 Bilan mensuel</h2>
 
-<input type="month"
+<label for="moisActuel">
+Choisir un mois :
+</label>
+
+<input
+type="month"
 id="moisActuel"
 onchange="afficher()">
 
 <p>Revenus du mois :
-<strong id="revenusMois">0 FCFA</strong></p>
+<strong id="revenusMois">0 FCFA</strong>
+</p>
 
 <p>Dépenses du mois :
-<strong id="depensesMois">0 FCFA</strong></p>
+<strong id="depensesMois">0 FCFA</strong>
+</p>
+
 </div>
 
 <div class="carte">
+
+<h2>📋 Historique des opérations</h2>
+
+<div id="historique">
+Aucune opération.
+</div>
+
+</div>
+
+<div class="carte">
+
 <h2>💾 Sauvegarde des données</h2>
 
-<button onclick="sauvegarderFichier()">
-Télécharger ma sauvegarde
+<p>
+Télécharge tes données pour les conserver.
+</p>
+
+<button class="telecharger"
+onclick="sauvegarderFichier()">
+📥 Télécharger ma sauvegarde
 </button>
 
-<input type="file"
+<input
+type="file"
 id="fichierSauvegarde"
 accept=".json,application/json"
 style="display:none"
 onchange="restaurerSauvegarde(event)">
 
-<button onclick="document.getElementById('fichierSauvegarde').click()">
-📥 Restaurer ma sauvegarde
+<button
+onclick="document.getElementById('fichierSauvegarde').click()">
+📂 Restaurer ma sauvegarde
 </button>
+
 </div>
 
 <div class="carte">
+
 <h2>📄 Rapport financier</h2>
 
-<button onclick="exporterPDF()">
+<button class="telecharger"
+onclick="exporterPDF()">
 Télécharger mon bilan PDF
 </button>
+
 </div>
 
-<div class="carte">
-<h2>📋 Historique</h2>
-<div id="historique">Aucune opération</div>
-</div>
+<footer>
+🌍 MONEY WORLD
+<br>
+La gestion intelligente de votre argent.
+</footer>
 
 </div>
 
 <script>
+
+// CONFIGURATION
 
 const SOLDE_INITIAL = 50000;
 const CLE = "moneyWorldOperations";
 
 let operations = [];
 
-// FORMATAGE
+// FORMATAGE DES MONTANTS
 
 function formater(nombre){
-return Number(nombre).toLocaleString("fr-FR")+" FCFA";
+
+return Number(nombre).toLocaleString("fr-FR",{
+maximumFractionDigits:2
+})+" FCFA";
+
+}
+
+// VERIFICATION DES OPERATIONS
+
+function normaliserOperation(op){
+
+if(!op || typeof op !== "object"){
+throw new Error("Opération invalide");
+}
+
+const type = op.type === "dépense"
+? "depense"
+: op.type;
+
+const montant = Number(op.montant);
+
+if(!["revenu","depense"].includes(type)){
+throw new Error("Type invalide");
+}
+
+if(!Number.isFinite(montant) || montant <= 0){
+throw new Error("Montant invalide");
+}
+
+if(typeof op.nom !== "string"){
+throw new Error("Description invalide");
+}
+
+return {
+type:type,
+montant:montant,
+nom:op.nom,
+date:op.date || new Date().toISOString()
+};
+
 }
 
 // CHARGEMENT DES DONNEES
@@ -239,30 +383,29 @@ try{
 
 const donnees = localStorage.getItem(CLE);
 
-operations = donnees ? JSON.parse(donnees) : [];
+operations = donnees
+? JSON.parse(donnees)
+: [];
 
 if(!Array.isArray(operations)){
 throw new Error("Données invalides");
 }
 
-operations = operations.map(operation=>({
-...operation,
-type: operation.type === "dépense"
-? "depense"
-: operation.type
-}));
+operations = operations.map(normaliserOperation);
 
 }catch(e){
 
 operations = [];
 
-alert("Attention : impossible de lire les anciennes données. Ne faites pas de nouvelle sauvegarde avant vérification.");
+alert(
+"Impossible de lire les anciennes données. Aucune nouvelle opération ne sera enregistrée. Vérifie tes sauvegardes."
+);
 
 }
 
 }
 
-// SAUVEGARDE
+// SAUVEGARDE AUTOMATIQUE
 
 function sauvegarder(){
 
@@ -277,7 +420,7 @@ return true;
 
 }catch(e){
 
-alert("Erreur de sauvegarde.");
+alert("Erreur : impossible de sauvegarder les données.");
 
 return false;
 
@@ -304,16 +447,20 @@ type === "revenu"
 const montant = Number(champMontant.value);
 const nom = champNom.value.trim();
 
-if(!Number.isFinite(montant) || montant<=0){
+if(!champMontant.value ||
+!Number.isFinite(montant) ||
+montant <= 0){
 
-alert("Veuillez entrer un montant valide.");
+alert("Entre un montant valide.");
+
 return;
 
 }
 
 if(!nom){
 
-alert("Veuillez entrer une description.");
+alert("Entre une description.");
+
 return;
 
 }
@@ -332,12 +479,13 @@ operations.push(operation);
 if(!sauvegarder()){
 
 operations.pop();
+
 return;
 
 }
 
-champMontant.value="";
-champNom.value="";
+champMontant.value = "";
+champNom.value = "";
 
 afficher();
 
@@ -345,882 +493,494 @@ alert("Opération enregistrée avec succès !");
 
 }
 
-// SUPPRIMER
+// SUPPRIMER UNE OPERATION
 
 function supprimer(index){
 
-if(!confirm("Supprimer cette opération ?")){
+if(!confirm("Veux-tu supprimer cette opération ?")){
 return;
 }
 
-const operation = operations.splice(index,1);
+const ancienne = operations.splice(index,1);
 
 if(!sauvegarder()){
 
-operations.splice(index,0,...operation);
-return;
-
-}
-
-afficher();
-
-}
-
-// MODIFIER
-
-function modifier(index){
-
-const operation = operations[index];
-
-if(!operation)return;
-
-const nouveauMontant = prompt(
-"Nouveau montant :",
-operation.montant
-);
-
-if(nouveauMontant===null)return;
-
-const montant = Number(nouveauMontant);
-
-if(!Number.isFinite(montant)||montant<=0){
-
-alert("M‹<div class="carte">
-<h2>📈 Graphique financier</h2>
-
-<p>💰 Revenus</p>
-<div class="barre">
-<div class="vert" id="barreRevenus"></div>
-</div>
-
-<p>💸 Dépenses</p>
-<div class="barre">
-<div class="rouge" id="barreDepenses"></div>
-</div>
-</div>
-
-<div class="carte">
-<h2>📅 Bilan mensuel</h2>
-
-<input type="month" id="moisActuel"
-onchange="afficher()">
-
-<p>Revenus : <strong id="revenusMois">0 FCFA</strong></p>
-
-<p>Dépenses : <strong id="depensesMois">0 FCFA</strong></p>
-</div>
-
-<div class="carte">
-<h2>💾 Sauvegarde des données</h2>
-
-<button onclick="sauvegarderFichier()">
-Télécharger ma sauvegarde
-</button>
-
-<input type="file" id="fichierSauvegarde"
-accept=".json,application/json"
-style="display:none"
-onchange="restaurerSauvegarde(event)">
-
-<button onclick="document.getElementById('fichierSauvegarde').click()">
-📥 Restaurer ma sauvegarde
-</button>
-</div>
-
-<div class="carte">
-<h2>📄 Rapport financier</h2>
-<button onclick="exporterPDF()">
-Télécharger mon bilan PDF
-</button>
-</div>
-
-<div class="carte">
-<h2>📋 Historique des opérations</h2>
-<div id="historique">Aucune opération</div>
-</div>
-
-</div>
-
-<script>
-
-const SOLDE_INITIAL = 50000;
-const CLE = "moneyWorldOperations";
-
-let operations = [];
-
-function formater(nombre){
-return Number(nombre).toLocaleString("fr-FR")+" FCFA";
-}
-
-function charger(){
-try{
-const donnees = localStorage.getItem(CLE);
-operations = donnees ? JSON.parse(donnees) : [];
-
-if(!Array.isArray(operations)){
-throw new Error("Données invalides");
-}
-
-operations = operations.map(op=>({
-...op,
-type:op.type==="dépense"?"depense":op.type
-}));
-
-}catch(e){
-alert("Erreur de lecture des anciennes données. Vérifie ta sauvegarde.");
-throw e;
-}
-}
-
-function sauvegarder(){
-try{
-localStorage.setItem(CLE,JSON.stringify(operations));
-return true;
-}catch(e){
-alert("Erreur de sauvegarde.");
-return false;
-}
-}
-
-function ajouter(type){
-
-const montantChamp=document.getElementById(
-type==="revenu"?"montantRevenu":"montantDepense"
-);
-
-const nomChamp=document.getElementById(
-type==="revenu"?"nomRevenu":"nomDepense"
-);
-
-const montant=Number(montantChamp.value);
-const nom=nomChamp.value.trim();
-
-if(!Number.isFinite(montant)||montant<=0){
-alert("Entre un montant valide.");
-return;
-}
-
-if(!nom){
-alert("Entre une description.");
-return;
-}
-
-operations.push({
-type:type,
-montant:montant,
-nom:nom,
-date:new Date().toISOString()
-});
-
-if(!sauvegarder()){
-operations.pop();
-return;
-}
-
-montantChamp.value="";
-nomChamp.value="";
-
-afficher();
-alert("Opération enregistrée !");
-}
-
-function supprimer(index){
-
-if(!confirm("Supprimer cette opération ?"))return;
-
-const ancienne=operations.splice(index,1);
-
-if(!sauvegarder()){
 operations.splice(index,0,...ancienne);
+
 return;
+
 }
 
 afficher();
+
 }
+
+// MODIFIER UNE OPERATION
 
 function modifier(index){
 
-const op=operations[index];
+const op = operations[index];
+
 if(!op)return;
 
-const montant=prompt("Nouveau montant :",op.montant);
-if(montant===null)return;
+const montant = prompt(
+"Nouveau montant :",
+op.montant
+);
 
-const nouveauMontant=Number(montant);
+if(montant === null)return;
 
-if(!Number.isFinite(nouveauMontant)||nouveauMontant<=0){
+const nouveauMontant = Number(montant);
+
+if(!Number.isFinite(nouveauMontant) ||
+nouveauMontant <= 0){
+
 alert("Montant invalide.");
+
 return;
+
 }
 
-const nom=prompt("Nouvelle description :",op.nom);
-if(nom===null||!nom.trim()){
+const nom = prompt(
+"Nouvelle description :",
+op.nom
+);
+
+if(nom === null)return;
+
+if(!nom.trim()){
+
 alert("Description invalide.");
+
 return;
+
 }
 
-const ancien={...op};
+const ancienne = {...op};
 
-op.montant=nouveauMontant;
-op.nom=nom.trim();
+op.montant = nouveauMontant;
+op.nom = nom.trim();
 
 if(!sauvegarder()){
-operations[index]=ancien;
+
+operations[index] = ancienne;
+
 return;
+
 }
 
 afficher();
-alert("Modification enregistrée !");
-}
-  function afficher(){
 
-let revenus=0;
-let depenses=0;
+alert("Modification enregistrée !");
+
+}
+
+// AFFICHER LE BILAN
+
+function afficher(){
+
+let revenus = 0;
+let depenses = 0;
 
 operations.forEach(op=>{
-if(op.type==="revenu") revenus+=Number(op.montant);
-if(op.type==="depense") depenses+=Number(op.montant);
+
+if(op.type === "revenu"){
+revenus += Number(op.montant);
+}
+
+if(op.type === "depense"){
+depenses += Number(op.montant);
+}
+
 });
 
-const solde=SOLDE_INITIAL+revenus-depenses;
+const solde = SOLDE_INITIAL + revenus - depenses;
 
-document.getElementById("solde").textContent=formater(solde);
-document.getElementById("soldeBilan").textContent=formater(solde);
-document.getElementById("revenus").textContent=formater(revenus);
-document.getElementById("depenses").textContent=formater(depenses);
+document.getElementById("solde").textContent =
+formater(solde);
 
-const mois=document.getElementById("moisActuel").value;
-let rm=0,dm=0;
+document.getElementById("soldeBilan").textContent =
+formater(solde);
+
+document.getElementById("revenus").textContent =
+formater(revenus);
+
+document.getElementById("depenses").textContent =
+formater(depenses);
+
+// BILAN MENSUEL
+
+const mois = document.getElementById("moisActuel").value;
+
+let revenusMois = 0;
+let depensesMois = 0;
 
 operations.forEach(op=>{
-const date=new Date(op.date);
+
+const date = new Date(op.date);
+
 if(isNaN(date.getTime()))return;
 
-const m=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+const m = date.getFullYear()+"-"+
+String(date.getMonth()+1).padStart(2,"0");
 
-if(m===mois){
-if(op.type==="revenu")rm+=Number(op.montant);
-if(op.type==="depense")dm+=Number(op.montant);
+if(m === mois){
+
+if(op.type === "revenu"){
+revenusMois += Number(op.montant);
 }
+
+if(op.type === "depense"){
+depensesMois += Number(op.montant);
+}
+
+}
+
 });
 
-document.getElementById("revenusMois").textContent=formater(rm);
-document.getElementById("depensesMois").textContent=formater(dm);
+document.getElementById("revenusMois").textContent =
+formater(revenusMois);
 
-const max=Math.max(revenus,depenses,1);
+document.getElementById("depensesMois").textContent =
+formater(depensesMois);
 
-document.getElementById("barreRevenus").style.width=(revenus/max*100)+"%";
-document.getElementById("barreDepenses").style.width=(depenses/max*100)+"%";
+// GRAPHIQUES
 
-const historique=document.getElementById("historique");
-historique.innerHTML="";
+const maximum = Math.max(revenus,depenses,1);
 
-if(operations.length===0){
-historique.textContent="Aucune opération";
+document.getElementById("barreRevenus").style.width =
+(revenus/maximum*100)+"%";
+
+document.getElementById("barreDepenses").style.width =
+(depenses/maximum*100)+"%";
+
+// HISTORIQUE
+
+const historique = document.getElementById("historique");
+
+historique.innerHTML = "";
+
+if(operations.length === 0){
+
+historique.textContent = "Aucune opération.";
+
 return;
+
 }
 
 operations.forEach((op,index)=>{
 
-const ligne=document.createElement("div");
-ligne.className="ligne";
+const ligne = document.createElement("div");
 
-const titre=document.createElement("strong");
-titre.textContent=(op.type==="revenu"?"💰 Revenu : ":"💸 Dépense : ")+op.nom;
+ligne.className = "ligne";
 
-const montant=document.createElement("p");
-montant.textContent=formater(op.montant);
+const titre = document.createElement("strong");
 
-const date=document.createElement("small");
-const d=new Date(op.date);
-date.textContent=isNaN(d.getTime())?"Date inconnue":d.toLocaleDateString("fr-FR");
+titre.textContent =
+(op.type === "revenu"
+? "💰 Revenu : "
+: "💸 Dépense : ")
++op.nom;
 
-const mod=document.createElement("button");
-mod.className="modifier";
-mod.textContent="Modifier";
-mod.onclick=()=>modifier(index);
+const montant = document.createElement("p");
 
-const sup=document.createElement("button");
-sup.className="supprimer";
-sup.textContent="Supprimer";
-sup.onclick=()=>supprimer(index);
+montant.textContent = formater(op.montant);
 
-ligne.append(titre,montant,date,mod,sup);
+const date = document.createElement("small");
+
+const d = new Date(op.date);
+
+date.textContent = isNaN(d.getTime())
+? "Date inconnue"
+: d.toLocaleString("fr-FR");
+
+const actions = document.createElement("div");
+
+actions.className = "actions";
+
+const boutonModifier = document.createElement("button");
+
+boutonModifier.className = "modifier";
+
+boutonModifier.textContent = "✏️ Modifier";
+
+boutonModifier.onclick = ()=>modifier(index);
+
+const boutonSupprimer = document.createElement("button");
+
+boutonSupprimer.className = "supprimer";
+
+boutonSupprimer.textContent = "🗑️ Supprimer";
+
+boutonSupprimer.onclick = ()=>supprimer(index);
+
+actions.append(
+boutonModifier,
+boutonSupprimer
+);
+
+ligne.append(
+titre,
+montant,
+date,
+actions
+);
+
 historique.appendChild(ligne);
 
 });
+
 }
+
+// TELECHARGER UNE SAUVEGARDE
 
 function sauvegarderFichier(){
 
-const donnees={
+const donnees = {
+
 soldeInitial:SOLDE_INITIAL,
+
 operations:operations,
+
 dateSauvegarde:new Date().toISOString()
+
 };
 
-const blob=new Blob([JSON.stringify(donnees,null,2)],{
-type:"application/json"
-});
+const blob = new Blob(
+[JSON.stringify(donnees,null,2)],
+{type:"application/json"}
+);
 
-const lien=document.createElement("a");
-lien.href=URL.createObjectURL(blob);
-lien.download="MONEY-WORLD-SAUVEGARDE.json";
+const url = URL.createObjectURL(blob);
+
+const lien = document.createElement("a");
+
+lien.href = url;
+
+lien.download = "MONEY-WORLD-SAUVEGARDE.json";
+
+document.body.appendChild(lien);
+
 lien.click();
 
-URL.revokeObjectURL(lien.href);
+lien.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+
 }
+
+// RESTAURER UNE SAUVEGARDE
 
 function restaurerSauvegarde(event){
 
-const fichier=event.target.files[0];
+const fichier = event.target.files[0];
+
 if(!fichier)return;
 
-const lecteur=new FileReader();
+const lecteur = new FileReader();
 
-lecteur.onload=function(e){
+lecteur.onload = function(e){
 
 try{
 
-const donnees=JSON.parse(e.target.result);
-const liste=donnees.operations||donnees["opérations"];
+const donnees = JSON.parse(e.target.result);
 
-if(!Array.isArray(liste))throw new Error();
+const liste = Array.isArray(donnees)
+? donnees
+: donnees.operations || donnees["opérations"];
 
-const nouvelles=liste.map(op=>{
+if(!Array.isArray(liste)){
+throw new Error("Sauvegarde invalide");
+}
 
-if(!op||!["revenu","depense","dépense"].includes(op.type)||
-!Number.isFinite(Number(op.montant))||Number(op.montant)<=0||
-typeof op.nom!=="string")throw new Error();
+const nouvelles = liste.map(normaliserOperation);
 
-return{
-...op,
-type:op.type==="dépense"?"depense":op.type,
-montant:Number(op.montant)
-};
-
-});
-
-if(!confirm("Remplacer les opérations actuelles par cette sauvegarde ?"))return;
-
-const anciennes=operations;
-operations=nouvelles;
-
-if(!sauvegarder()){
-operations=anciennes;
+if(!confirm(
+"Remplacer les opérations actuelles par cette sauvegarde ?"
+)){
 return;
 }
 
-afficher();
-alert("Sauvegarde restaurée !");
+const anciennes = operations;
 
-}catch(e){
-alert("Fichier de sauvegarde invalide.");
+operations = nouvelles;
+
+if(!sauvegarder()){
+
+operations = anciennes;
+
+return;
+
 }
+
+afficher();
+
+alert("Sauvegarde restaurée avec succès !");
+
+}catch(erreur){
+
+alert("Fichier de sauvegarde invalide.");
+
+}
+
+};
+
+lecteur.onerror = function(){
+
+alert("Impossible de lire ce fichier.");
 
 };
 
 lecteur.readAsText(fichier);
-event.target.value="";
+
+event.target.value = "";
+
 }
+
+// RAPPORT PDF
 
 function exporterPDF(){
 
-const contenu=`
-MONEY WORLD
-RAPPORT FINANCIER
+let revenus = 0;
+let depenses = 0;
 
-Solde : ${document.getElementById("solde").textContent}
-Revenus : ${document.getElementById("revenus").textContent}
-Dépenses : ${document.getElementById("depenses").textContent}
+operations.forEach(op=>{
 
-Date : ${new Date().toLocaleDateString("fr-FR")}
-`;
+if(op.type === "revenu"){
+revenus += Number(op.montant);
+}
 
-const fenetre=window.open("","_blank");
+if(op.type === "depense"){
+depenses += Number(op.montant);
+}
+
+});
+
+const solde = SOLDE_INITIAL + revenus - depenses;
+
+const fenetre = window.open("","_blank");
 
 if(!fenetre){
-alert("Autorise les fenêtres pop-up.");
+
+alert("Autorise les fenêtres pop-up pour télécharger le rapport.");
+
 return;
+
 }
 
-const pre=fenetre.document.createElement("pre");
-pre.textContent=contenu;
-pre.style.fontSize="18px";
+const contenu = document.createElement("div");
 
-fenetre.document.body.appendChild(pre);
+const titre = document.createElement("h1");
+
+titre.textContent = "🌍 MONEY WORLD";
+
+const sousTitre = document.createElement("h2");
+
+sousTitre.textContent = "RAPPORT FINANCIER";
+
+const date = document.createElement("p");
+
+date.textContent =
+"Date : "+new Date().toLocaleDateString("fr-FR");
+
+const p1 = document.createElement("p");
+
+p1.textContent = "Solde initial : "+formater(SOLDE_INITIAL);
+
+const p2 = document.createElement("p");
+
+p2.textContent = "Total des revenus : "+formater(revenus);
+
+const p3 = document.createElement("p");
+
+p3.textContent = "Total des dépenses : "+formater(depenses);
+
+const p4 = document.createElement("h2");
+
+p4.textContent = "Solde disponible : "+formater(solde);
+
+const historiqueTitre = document.createElement("h2");
+
+historiqueTitre.textContent = "Historique des opérations";
+
+contenu.append(
+titre,
+sousTitre,
+date,
+p1,
+p2,
+p3,
+p4,
+historiqueTitre
+);
+
+operations.forEach(op=>{
+
+const ligne = document.createElement("p");
+
+ligne.textContent =
+(op.type === "revenu" ? "Revenu : " : "Dépense : ")
++op.nom+" - "+formater(op.montant);
+
+contenu.appendChild(ligne);
+
+});
+
+fenetre.document.body.appendChild(contenu);
+
+const style = fenetre.document.createElement("style");
+
+style.textContent = `
+body{
+font-family:Arial,sans-serif;
+padding:25px;
+color:#222;
+}
+h1{
+color:#087b50;
+text-align:center;
+}
+h2{
+margin-top:25px;
+}
+p{
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+@media print{
+body{padding:10px;}
+}
+`;
+
+fenetre.document.head.appendChild(style);
+
+fenetre.document.title = "Rapport MONEY WORLD";
+
 fenetre.document.close();
 
+fenetre.onload = function(){
+
+fenetre.focus();
+
 fenetre.print();
+
+};
+
 }
 
-const maintenant=new Date();
+// INITIALISATION
 
-document.getElementById("moisActuel").value=
+const maintenant = new Date();
+
+document.getElementById("moisActuel").value =
 maintenant.getFullYear()+"-"+
 String(maintenant.getMonth()+1).padStart(2,"0");
 
 charger();
+
 afficher();
 
 </script>
 
 </body>
-</html><!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=
-h1{
-text-align:center;
-color:#087b50;
-}
-
-.carte{
-background:white;
-padding:15px;
-margin:12px 0;
-border-radius:12px;
-box-shadow:0 2px 6px #ddd;
-}
-
-.solde{
-text-align:center;
-font-size:27px;
-font-weight:bold;
-color:#087b50;
-}
-
-input,button{
-width:100%;
-padding:12px;
-margin-top:8px;
-border-radius:7px;
-border:1px solid #ccc;
-font-size:16px;
-}
-
-button{
-border:none;
-color:white;
-background:#087b50;
-font-weight:bold;
-cursor:pointer;
-}
-
-.depense,.supprimer{
-background:#d93636;
-}
-
-.modifier{
-background:#2878c8;
-}
-
-.supprimer,.modifier{
-width:auto;
-padding:8px 12px;
-margin-right:5px;
-}
-
-.ligne{
-margin:10px 0;
-padding:12px;
-background:#f4f4f4;
-border-radius:8px;
-}
-
-.barre{
-height:18px;
-background:#eee;
-border-radius:10px;
-overflow:hidden;
-margin:8px 0;
-}
-
-.vert{
-height:100%;
-background:#16a05d;
-width:0%;
-}
-
-.rouge{
-height:100%;
-background:#d93636;
-width:0%;
-}
-
-small{
-display:block;
-margin:8px 0;
-color:#666;
-}
-
-</style>
-</head>
-
-<option value="">Choisir ton genre</option>
-<option value="Homme">Homme</option>
-<option value="Femme">Femme</opti
-<body>
-
-
-<div class="container">
-
-<h1>🌍 MONEY WORLD</h1>
-
-<p style="text-align:center">
-Votre gestion financière intelligente
-</p>
-
-<div class="carte">
-<h2>💳 Mon solde</h2>
-<div class="solde" id="solde">50 000 FCFA</div>
-</div>
-
-<div class="carte">
-<h2>💰 Ajouter un revenu</h2>
-
-<input id="montantRevenu"
-type="number" min="1"
-placeholder="Montant en FCFA">
-
-<input id="nomRevenu"
-type="text"
-placeholder="Description du revenu">
-
-<button onclick="ajouter('revenu')">
-Enregistrer
-</button>
-</div>
-
-<div class="carte">
-<h2>💸 Ajouter une dépense</h2>
-
-<input id="montantDepense"
-type="number" min="1"
-placeholder="Montant en FCFA">
-
-<input id="nomDepense"
-type="text"
-placeholder="Description de la dépense">
-
-<button class="depense"
-onclick="ajouter('depense')">
-Enregistrer
-</button>
-</div>
-
-<div class="carte">
-<h2>📊 Mon bilan</h2>
-
-<p>Revenus :
-<strong id="revenus">0 FCFA</strong></p>
-
-<p>Dépenses :
-<strong id="depenses">0 FCFA</strong></p>
-
-<p>Solde :
-<strong id="soldeBilan">50 000 FCFA</strong></p>
-</div>
-
-<div class="carte">
-<h2>📈 Graphique financier</h2>
-
-<p>💰 Revenus</p>
-
-<div class="barre">
-<div class="vert" id="barreRevenus"></div>
-</div>
-
-<p>💸 Dépenses</p>
-
-<div class="barre">
-<div class="rouge" id="barreDepenses"></div>
-</div>
-</div>
-
-<div class="carte">
-<h2>📅 Bilan mensuel</h2>
-
-<input type="month"
-id="moisActuel"
-onchange="afficher()">
-
-<p>Revenus du mois :
-<strong id="revenusMois">0 FCFA</strong></p>
-
-<p>Dépenses du mois :
-<strong id="depensesMois">0 FCFA</strong></p>
-</div>
-
-<div class="carte">
-<h2>💾 Sauvegarde des données</h2>
-
-<button onclick="sauvegarderFichier()">
-Télécharger ma sauvegarde
-</button>
-
-<input type="file"
-id="fichierSauvegarde"
-accept=".json,application/json"
-style="display:none"
-onchange="restaurerSauvegarde(event)">
-
-<button onclick="document.getElementById('fichierSauvegarde').click()">
-📥 Restaurer ma sauvegarde
-</button>
-</div>
-
-<div class="carte">
-<h2>📄 Rapport financier</h2>
-
-<button onclick="exporterPDF()">
-Télécharger mon bilan PDF
-</button>
-</div>
-
-<div class="carte">
-<h2>📋 Historique</h2>
-<div id="historique">Aucune opération</div>
-</div>
-
-</div>
-
-<script>
-
-const SOLDE_INITIAL = 50000;
-const CLE = "moneyWorldOperations";
-
-let operations = [];
-
-// FORMATAGE
-
-function formater(nombre){
-return Number(nombre).toLocaleString("fr-FR")+" FCFA";
-}
-
-// CHARGEMENT DES DONNEES
-
-function charger(){
-
-try{
-
-const donnees = localStorage.getItem(CLE);
-
-operations = donnees ? JSON.parse(donnees) : [];
-
-if(!Array.isArray(operations)){
-throw new Error("Données invalides");
-}
-
-operations = operations.map(operation=>({
-...operation,
-type: operation.type === "dépense"
-? "depense"
-: operation.type
-}));
-
-}catch(e){
-
-operations = [];
-
-alert("Attention : impossible de lire les anciennes données. Ne faites pas de nouvelle sauvegarde avant vérification.");
-
-}
-
-}
-
-// SAUVEGARDE
-
-function sauvegarder(){
-
-try{
-
-localStorage.setItem(
-CLE,
-JSON.stringify(operations)
-);
-
-return true;
-
-}catch(e){
-
-alert("Erreur de sauvegarde.");
-
-return false;
-
-}
-
-}
-
-// AJOUTER UNE OPERATION
-
-function ajouter(type){
-
-const champMontant = document.getElementById(
-type === "revenu"
-? "montantRevenu"
-: "montantDepense"
-);
-
-const champNom = document.getElementById(
-type === "revenu"
-? "nomRevenu"
-: "nomDepense"
-);
-
-const montant = Number(champMontant.value);
-const nom = champNom.value.trim();
-
-if(!Number.isFinite(montant) || montant<=0){
-
-alert("Veuillez entrer un montant valide.");
-return;
-
-}
-
-if(!nom){
-
-alert("Veuillez entrer une description.");
-return;
-
-}
-
-const operation = {
-
-type:type,
-montant:montant,
-nom:nom,
-date:new Date().toISOString()
-
-};
-
-operations.push(operation);
-
-if(!sauvegarder()){
-
-operations.pop();
-return;
-
-}
-
-champMontant.value="";
-champNom.value="";
-
-afficher();
-
-alert("Opération enregistrée avec succès !");
-
-}
-
-// SUPPRIMER
-
-function supprimer(index){
-
-if(!confirm("Supprimer cette opération ?")){
-return;
-}
-
-const operation = operations.splice(index,1);
-
-if(!sauvegarder()){
-
-operations.splice(index,0,...operation);
-return;
-
-}
-
-afficher();
-
-}
-
-// MODIFIER
-
-function modifier(index){
-
-const operation = operations[index];
-
-if(!operation)return;
-
-const nouveauMontant = prompt(
-"Nouveau montant :",
-operation.montant
-);
-
-if(nouveauMontant===null)return;
-
-const montant = Number(nouveauMontant);
-
-if(!Number.isFinite(montant)||montant<=0){
-
-alert("M‹<div class="carte">
-<h2>📈 Graphique financier</h2>
-
-<p>💰 Revenus</p>
-<div class="barre">
-<div class="vert" id="barreRevenus"></div>
-</div>
-
-<p>💸 Dépenses</p>
-<div class="barre">
-<div class="rouge" id="barreDepenses"></div>
-</div>
-</div>
-
-<div class="carte">
-<h2>📅 Bilan mensuel</h2>
-
-<input type="month" id="moisActuel"
-onchange="afficher()">
-
-<p>Revenus : <strong id="revenusMois">0 FCFA</strong></p>
-
-<p>Dépenses : <strong id="depensesMois">0 FCFA</strong></p>
-</div>
-
-<div class="carte">
-<h2>💾 Sauvegarde des données</h2>
-
-<button onclick="sauvegarderFichier()">
-Télécharger ma sauvegarde
-</button>
-
-<input type="file" id="fichierSauvegarde"
-accept=".json,application/json"
-style="display:none"
-onchange="restaurerSauvegarde(event)">
-
-<button onclick="document.getElementById('fichierSauvegarde').click()">
-📥 Restaurer ma sauvegarde
-</button>
-</div>
-
-<div class="carte">
-<h2>📄 Rapport financier</h2>
-<button onclick="exporterPDF()">
-Télécharger mon bilan PDF
-</button>
-</div>
-
-<div class="carte">
-<h2>📋 Historique des opérations</h2>
-<div id="historique">Aucune opération</div>
-</div>
-
-</div>
-
-<script>
-
-const SOLDE_INITIAL = 50000;
-const CLE = "moneyWorldOperations";
-
-let operations = [];
-
-function formater(nombre){
-return Number(nombre).toLocaleString("fr-FR")+" FCFA";
-}
-
-function charger(){
-try{
-const donnees = localStorage.getItem(CLE);
-operations = donnees ? JSON.parse(donnees) :
+</html>

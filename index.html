@@ -5,693 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#087b50">
 <title>MONEY WORLD</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-
-body{
-font-family:Arial,sans-serif;
-background:#f1f5f9;
-margin:0;
-padding:15px;
-color:#1e293b;
-}
-
-.container{max-width:650px;margin:auto}
-
-.entete{
-background:linear-gradient(135deg,#064e3b,#10a66b);
-color:white;padding:25px 18px;
-border-radius:20px;text-align:center;
-}
-
-.entete h1{margin:0;font-size:27px}
-.entete p{color:#e1ffed}
-
-.carte{
-background:white;padding:18px;margin:15px 0;
-border-radius:16px;
-box-shadow:0 3px 12px #0000000d;
-}
-
-h2{font-size:19px;margin:0 0 15px}
-
-.solde-carte{
-background:#087b50;color:white;text-align:center;
-}
-
-.solde-carte h2{color:white}
-
-.solde{font-size:30px;font-weight:bold;margin:15px 0}
-
-.resume{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-
-.resume-carte{
-padding:15px;border-radius:14px;
-background:#f0fdf4;
-}
-
-.depenses-carte{background:#fff1f2}
-
-.resume-carte p{font-size:14px;color:#64748b}
-.resume-carte strong{font-size:18px;color:#087b50}
-.depenses-carte strong{color:#dc2626}
-
-input,select,button{
-width:100%;padding:13px;margin-top:9px;
-border-radius:10px;border:1px solid #cbd5e1;
-font-size:16px;
-}
-
-button{
-border:none;color:white;background:#087b50;
-font-weight:bold;cursor:pointer;
-}
-
-.depense,.supprimer{background:#dc3636}
-.modifier{background:#2878c8}
-.telecharger{background:#245bb5}
-
-.ligne{
-margin:12px 0;padding:14px;
-background:#f8fafc;border:1px solid #e2e8f0;
-border-radius:12px;
-}
-
-.ligne p{margin:8px 0}
-
-.actions{display:flex;gap:8px}
-.actions button{flex:1;font-size:13px;padding:11px 5px}
-
-.barre{
-height:15px;background:#e2e8f0;
-border-radius:20px;overflow:hidden;margin:8px 0 17px;
-}
-
-.vert{height:100%;background:#16a05d;width:0}
-.rouge{height:100%;background:#dc3636;width:0}
-
-hr{border:0;border-top:1px solid #e2e8f0;margin:15px 0}
-
-.resultat-mois{
-background:#f0fdf4;padding:12px;border-radius:10px;
-}
-
-.categorie-ligne{
-padding:12px;margin:9px 0;
-background:#f8fafc;border-radius:10px;
-}
-
-.categorie-ligne strong{display:block;margin-bottom:7px}
-
-.categorie-barre{
-height:10px;background:#e2e8f0;
-border-radius:10px;overflow:hidden;
-}
-
-.categorie-remplissage{
-height:100%;background:#087b50;width:0;
-}
-
-small{display:block;color:#64748b;margin:8px 0}
-
-footer{text-align:center;padding:22px;color:#64748b;font-size:13px}
-
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:14px;color:#1e293b;font-size:17px}.container{max-width:720px;margin:auto}.entete{background:linear-gradient(135deg,#064e3b,#10a66b);color:white;padding:24px 16px;border-radius:20px;text-align:center}.entete h1{margin:0;font-size:29px}.entete p{color:#e1ffed;margin-bottom:0}.carte{background:white;padding:18px;margin:14px 0;border-radius:16px;box-shadow:0 3px 12px #0000000d}h2{font-size:21px;margin:0 0 14px}.solde-carte{background:#087b50;color:white;text-align:center}.solde-carte h2{color:white}.solde{font-size:32px;font-weight:bold;margin:13px 0}.resume{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resume-carte{padding:15px;border-radius:14px;background:#f0fdf4}.resume-carte strong{display:block;font-size:21px;margin-top:7px}.revenu{color:#087b50}.depense{color:#c2410c}label{display:block;font-weight:bold;margin:12px 0 6px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:17px}button{border:0;background:#087b50;color:white;font-weight:bold;margin-top:12px;cursor:pointer}button.secondaire{background:#334155}button.danger{background:#b91c1c}.ligne{display:grid;grid-template-columns:1fr 1fr;gap:10px}.message{padding:12px;border-radius:10px;background:#ecfdf5;margin:10px 0;white-space:pre-wrap}.erreur{background:#fee2e2;color:#991b1b}.petit{font-size:14px;color:#64748b;line-height:1.5}.operation{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0}.operation:last-child{border:0}.operation small{display:block;color:#64748b;margin-top:4px}.montant{font-weight:bold;white-space:nowrap}.masque{display:none}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{margin:0}@media(max-width:430px){body{padding:9px}.carte{padding:15px}.ligne{grid-template-columns:1fr}.solde{font-size:28px}}
+@media print{body{background:white}.no-print,#authCard,#formsCard{display:none!important}.carte{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
-<header class="entete">
-<h1>🌍 MONEY WORLD</h1>
-<p>Votre gestion financière intelligente</p>
-</header>
-
-<section class="carte solde-carte">
-<h2>💳 Mon solde disponible</h2>
-<div class="solde" id="solde">50 000 FCFA</div>
-Votre argent disponible
+<header class="entete"><h1>🌍 MONEY WORLD</h1><p>Votre gestion financière intelligente</p></header>
+<section class="carte" id="authCard">
+<h2>🔐 Connexion à votre compte</h2>
+<p class="petit">Créez votre compte ou connectez-vous pour consulter votre portefeuille sécurisé.</p>
+<label>Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="exemple@email.com">
+<label>Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Au moins 6 caractères">
+<div class="ligne"><button id="signupBtn">Créer mon compte</button><button id="loginBtn" class="secondaire">Se connecter</button></div>
+<div id="authMsg" class="message masque"></div>
 </section>
-
-<section class="carte">
-<h2>📊 Vue d'ensemble</h2>
-<div class="resume">
-<div class="resume-carte">
-<p>💰 Total des revenus</p>
-<strong id="revenus">0 FCFA</strong>
+<main id="app" class="masque">
+<section class="carte no-print"><div class="ligne"><div><strong id="userEmail"></strong><div class="petit">Compte MONEY WORLD connecté</div></div><button id="logoutBtn" class="danger">Déconnexion</button></div></section>
+<section class="carte solde-carte"><h2>💳 Mon solde disponible</h2><div class="solde" id="balance">— FCFA</div><div>Solde réel de votre portefeuille Supabase</div></section>
+<section class="carte"><h2>📊 Vue d'ensemble</h2><div class="resume"><div class="resume-carte">💰 Revenus<strong class="revenu" id="incomeTotal">0 FCFA</strong></div><div class="resume-carte">💸 Dépenses<strong class="depense" id="expenseTotal">0 FCFA</strong></div></div><p class="petit">Les transferts entre portefeuilles sont affichés dans l'historique, mais ne sont pas comptés comme revenus ou dépenses.</p></section>
+<section class="carte no-print" id="formsCard">
+<h2>➕ Enregistrer un revenu</h2>
+<label>Montant (FCFA)</label><input id="incomeAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 10000">
+<label>Description</label><input id="incomeDesc" maxlength="180" placeholder="Origine du revenu">
+<button id="incomeBtn">Enregistrer le revenu</button>
+<hr style="border:0;border-top:1px solid #e2e8f0;margin:22px 0">
+<h2>➖ Enregistrer une dépense</h2>
+<label>Montant (FCFA)</label><input id="expenseAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 2000">
+<label>Catégorie</label><select id="expenseCategory"><option>Alimentation</option><option>Transport</option><option>Logement</option><option>Santé</option><option>Éducation</option><option>Factures</option><option>Loisirs</option><option>Autres</option></select>
+<label>Description</label><input id="expenseDesc" maxlength="180" placeholder="Détail de la dépense">
+<button id="expenseBtn">Enregistrer la dépense</button>
+<hr style="border:0;border-top:1px solid #e2e8f0;margin:22px 0">
+<h2>🔁 Transférer de l'argent</h2>
+<p class="petit">Saisissez l'identifiant UUID Supabase du destinataire. Vérifiez-le avec lui avant tout transfert.</p>
+<label>Identifiant UUID du destinataire</label><input id="receiverId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<label>Montant (FCFA)</label><input id="transferAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 5000">
+<button id="transferBtn">Effectuer le transfert</button>
+</section>
+<section class="carte"><h2>📜 Historique des opérations</h2><div id="history"><p class="petit">Chargement…</p></div><div class="actions no-print"><button id="exportBtn" class="secondaire">Exporter JSON</button><button id="printBtn" class="secondaire">Imprimer / PDF</button></div></section>
+<section class="carte no-print"><h2>🛡️ Sécurité et anciennes données</h2><p class="petit">Les opérations sont enregistrées par des fonctions sécurisées côté Supabase. L'historique est consultable, mais la modification et la suppression ne sont pas activées afin de préserver la traçabilité.</p><button id="oldExportBtn" class="secondaire">Télécharger mon ancienne sauvegarde locale</button><p class="petit">Les anciennes données de cet appareil (moneyWorldOperations) restent conservées et ne sont pas supprimées ni transférées automatiquement.</p></section>
+<div id="appMsg" class="message masque"></div>
+</main>
 </div>
-<div class="resume-carte depenses-carte">
-<p>💸 Total des dépenses</p>
-<strong id="depenses">0 FCFA</strong>
-</div>
-</div>
-<hr>
-<p>Solde disponible :</p>
-<strong id="soldeBilan">50 000 FCFA</strong>
-</section>
-
-<section class="carte">
-<h2>💰 Ajouter un revenu</h2>
-<input id="montantRevenu" type="number" min="0.01" step="any" placeholder="Montant en FCFA">
-<input id="nomRevenu" type="text" placeholder="Description du revenu">
-<button onclick="ajouter('revenu')">+ Enregistrer le revenu</button>
-</section>
-
-<section class="carte">
-<h2>💸 Ajouter une dépense</h2>
-
-<input id="montantDepense" type="number" min="0.01" step="any" placeholder="Montant en FCFA">
-
-<input id="nomDepense" type="text" placeholder="Description de la dépense">
-
-<label for="categorieDepense">Choisir une catégorie :</label>
-<select id="categorieDepense">
-<option value="">Choisir une catégorie</option>
-<option value="Alimentation">🍚 Alimentation</option>
-<option value="Transport">🚕 Transport</option>
-<option value="Logement">🏠 Logement</option>
-<option value="Santé">🏥 Santé</option>
-<option value="Éducation">📚 Éducation</option>
-<option value="Factures">💡 Factures</option>
-<option value="Loisirs">🎮 Loisirs</option>
-<option value="Autre">📦 Autre</option>
-</select>
-
-<button class="depense" onclick="ajouter('depense')">
-− Enregistrer la dépense
-</button>
-</section>
-
-<section class="carte">
-<h2>📈 Graphique financier</h2>
-<p>💰 Revenus</p>
-<div class="barre"><div class="vert" id="barreRevenus"></div></div>
-<p>💸 Dépenses</p>
-<div class="barre"><div class="rouge" id="barreDepenses"></div></div>
-</section>
-
-<section class="carte">
-<h2>📅 Bilan mensuel</h2>
-<label for="moisActuel">Choisir un mois :</label>
-<input type="month" id="moisActuel" onchange="afficher()">
-<div class="resultat-mois">
-<p>Revenus du mois : <strong id="revenusMois">0 FCFA</strong></p>
-<p>Dépenses du mois : <strong id="depensesMois">0 FCFA</strong></p>
-</div>
-</section>
-<section class="carte">
-<h2>📊 Dépenses du mois par catégorie</h2>
-<div id="categoriesMois">Aucune dépense ce mois-ci.</div>
-</section>
-<section class="carte">
-<h2>🗂️ Dépenses par catégorie</h2>
-<div id="bilanCategories">Aucune dépense catégorisée.</div>
-</section>
-
-<section class="carte">
-<h2>📋 Historique des opérations</h2>
-<input type="search" id="recherche" placeholder="🔎 Rechercher une opération..." oninput="afficherHistorique()">
-<div id="historique">Aucune opération.</div>
-</section>
-
-<section class="carte">
-<h2>💾 Sauvegarde des données</h2>
-<p>Télécharge tes données pour les conserver.</p>
-<button class="telecharger" onclick="sauvegarderFichier()">📥 Télécharger ma sauvegarde</button>
-<input type="file" id="fichierSauvegarde" accept=".json,application/json" style="display:none" onchange="restaurerSauvegarde(event)">
-<button onclick="document.getElementById('fichierSauvegarde').click()">📂 Restaurer ma sauvegarde</button>
-</section>
-
-<section class="carte">
-<h2>📄 Rapport financier</h2>
-<button class="telecharger" onclick="exporterPDF()">📄 Télécharger mon bilan PDF</button>
-</section>
-
-<footer>🌍 MONEY WORLD<br>La gestion intelligente de votre argent.</footer>
-
-</div>
-
 <script>
-const SOLDE_INITIAL=50000;
-const CLE="moneyWorldOperations";
-let operations=[];
-
-function formater(n){
-return Number(n).toLocaleString("fr-FR",{maximumFractionDigits:2})+" FCFA";
+const SUPABASE_URL='https://olvjnougfcgjcrfzidtk.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_VtGPEGAxEiVdC34coG6f8w_0SrAPXk-';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null, wallet=null, transactions=[];
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('fr-FR').format(Number(n)||0)+' FCFA';
+function show(id,msg,error=false){const el=$(id);el.textContent=msg;el.classList.remove('masque','erreur');if(error)el.classList.add('erreur')}
+function hide(id){$(id).classList.add('masque')}
+function amount(id){const n=Number($(id).value);if(!Number.isSafeInteger(n)||n<=0)throw new Error('Saisissez un montant entier positif en FCFA.');return n}
+function dateLabel(s){return new Date(s).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}
+function download(name,data,type='application/json'){const blob=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+async function refresh(){
+ const [w,t]=await Promise.all([
+  sb.from('money_wallets').select('user_id,balance,currency').eq('user_id',currentUser.id).single(),
+  sb.from('money_transactions').select('id,sender_id,receiver_id,amount,transaction_type,created_at,description,category').or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(500)
+ ]);
+ if(w.error)throw new Error('Portefeuille introuvable. Déconnectez-vous puis reconnectez-vous. Si le problème continue, vérifiez le déclencheur de création du portefeuille dans Supabase. '+w.error.message);
+ if(t.error)throw new Error('Impossible de charger l’historique : '+t.error.message);
+ wallet=w.data;transactions=t.data||[];
+ $('balance').textContent=money(wallet.balance);
+ let inc=0,exp=0;
+ transactions.forEach(x=>{if(x.transaction_type==='income')inc+=Number(x.amount);if(x.transaction_type==='expense')exp+=Number(x.amount)});
+ $('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);
+ renderHistory();
 }
-
-function normaliserOperation(op){
-if(!op || typeof op!=="object") throw new Error("Opération invalide");
-
-const type=op.type==="dépense"?"depense":op.type;
-const montant=Number(op.montant);
-
-if(!["revenu","depense"].includes(type)) throw new Error("Type invalide");
-if(!Number.isFinite(montant)||montant<=0) throw new Error("Montant invalide");
-if(typeof op.nom!=="string") throw new Error("Description invalide");
-
-return {
-type,
-montant,
-nom:op.nom,
-categorie:op.categorie||"",
-date:op.date||new Date().toISOString()
-};
+function renderHistory(){
+ const box=$('history');
+ if(!transactions.length){box.innerHTML='<p class="petit">Aucune opération enregistrée pour le moment.</p>';return}
+ box.innerHTML=transactions.map(x=>{
+  const type=x.transaction_type;let label=type==='income'?'Revenu':type==='expense'?'Dépense':type==='transfer'?(x.sender_id===currentUser.id?'Transfert envoyé':'Transfert reçu'):type;
+  const sign=type==='income'||(type==='transfer'&&x.receiver_id===currentUser.id)?'+':'−';
+  const color=sign==='+'?'revenu':'depense';
+  return '<div class="operation"><div><strong>'+label+'</strong><small>'+escapeHtml(x.description||x.category||'Opération')+' · '+dateLabel(x.created_at)+(x.category?' · '+escapeHtml(x.category):'')+'</small></div><div class="montant '+color+'">'+sign+money(x.amount)+'</div></div>';
+ }).join('');
 }
-
-function charger(){
-try{
-const donnees=localStorage.getItem(CLE);
-const liste=donnees?JSON.parse(donnees):[];
-if(!Array.isArray(liste)) throw new Error("Données invalides");
-operations=liste.map(normaliserOperation);
-}catch(e){
-operations=[];
-alert("Impossible de lire les anciennes données. Vérifie ta sauvegarde avant de continuer.");
-}
-}
-
-function sauvegarder(){
-try{
-localStorage.setItem(CLE,JSON.stringify(operations));
-return true;
-}catch(e){
-alert("Impossible de sauvegarder les données.");
-return false;
-}
-}
-
-function ajouter(type){
-const montantChamp=document.getElementById(type==="revenu"?"montantRevenu":"montantDepense");
-const nomChamp=document.getElementById(type==="revenu"?"nomRevenu":"nomDepense");
-
-const montant=Number(montantChamp.value);
-const nom=nomChamp.value.trim();
-
-if(!montantChamp.value||!Number.isFinite(montant)||montant<=0){
-alert("Entre un montant valide.");
-return;
-}
-
-if(!nom){
-alert("Entre une description.");
-return;
-}
-
-let categorie="";
-
-if(type==="depense"){
-categorie=document.getElementById("categorieDepense").value;
-if(!categorie){
-alert("Choisis une catégorie pour cette dépense.");
-return;
-}
-}
-
-operations.push({
-type,
-montant,
-nom,
-categorie,
-date:new Date().toISOString()
-});
-
-if(!sauvegarder()){
-operations.pop();
-return;
-}
-
-montantChamp.value="";
-nomChamp.value="";
-
-if(type==="depense") document.getElementById("categorieDepense").value="";
-
-afficher();
-alert("Opération enregistrée avec succès !");
-}
-
-function supprimer(index){
-if(!confirm("Veux-tu supprimer cette opération ?"))return;
-
-const ancienne=operations.splice(index,1);
-if(!sauvegarder()){
-operations.splice(index,0,...ancienne);
-return;
-}
-afficher();
-}
-
-function modifier(index){
-const op=operations[index];
-if(!op)return;
-
-const montant=prompt("Nouveau montant :",op.montant);
-if(montant===null)return;
-
-const nouveauMontant=Number(montant);
-if(!Number.isFinite(nouveauMontant)||nouveauMontant<=0){
-alert("Montant invalide.");
-return;
-}
-
-const nom=prompt("Nouvelle description :",op.nom);
-if(nom===null)return;
-if(!nom.trim()){
-alert("Description invalide.");
-return;
-}
-
-let categorie=op.categorie||"";
-
-if(op.type==="depense"){
-const choix=prompt(
-"Nouvelle catégorie :\n1 Alimentation\n2 Transport\n3 Logement\n4 Santé\n5 Éducation\n6 Factures\n7 Loisirs\n8 Autre",
-"8"
-);
-if(choix===null)return;
-
-const categories=["Alimentation","Transport","Logement","Santé","Éducation","Factures","Loisirs","Autre"];
-const numero=Number(choix);
-if(!Number.isInteger(numero)||numero<1||numero>8){
-alert("Catégorie invalide.");
-return;
-}
-categorie=categories[numero-1];
-}
-
-const ancienne={...op};
-op.montant=nouveauMontant;
-op.nom=nom.trim();
-op.categorie=categorie;
-
-if(!sauvegarder()){
-operations[index]=ancienne;
-return;
-}
-
-afficher();
-alert("Modification enregistrée !");
-}
-
-function afficher(){
-let revenus=0,depenses=0;
-
-operations.forEach(op=>{
-if(op.type==="revenu")revenus+=op.montant;
-if(op.type==="depense")depenses+=op.montant;
-});
-
-const solde=SOLDE_INITIAL+revenus-depenses;
-
-document.getElementById("solde").textContent=formater(solde);
-document.getElementById("soldeBilan").textContent=formater(solde);
-document.getElementById("revenus").textContent=formater(revenus);
-document.getElementById("depenses").textContent=formater(depenses);
-
-const mois=document.getElementById("moisActuel").value;
-let rm=0,dm=0;
-
-operations.forEach(op=>{
-const date=new Date(op.date);
-if(isNaN(date.getTime()))return;
-
-const m=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
-if(m===mois){
-if(op.type==="revenu")rm+=op.montant;
-if(op.type==="depense")dm+=op.montant;
-}
-});
-
-document.getElementById("revenusMois").textContent=formater(rm);
-document.getElementById("depensesMois").textContent=formater(dm);
-
-const max=Math.max(revenus,depenses,1);
-document.getElementById("barreRevenus").style.width=(revenus/max*100)+"%";
-document.getElementById("barreDepenses").style.width=(depenses/max*100)+"%";
-
-afficherCategories();
-afficherCategoriesMois();
-afficherHistorique();
-}
-
-function afficherCategories(){
-const zone=document.getElementById("bilanCategories");
-zone.innerHTML="";
-
-const totaux={};
-
-operations.forEach(op=>{
-if(op.type!=="depense")return;
-const categorie=op.categorie||"Non classée";
-totaux[categorie]=(totaux[categorie]||0)+op.montant;
-});
-
-const categories=Object.entries(totaux);
-if(categories.length===0){
-zone.textContent="Aucune dépense pour le moment.";
-return;
-}
-
-const maximum=Math.max(...categories.map(c=>c[1]),1);
-
-categories.sort((a,b)=>b[1]-a[1]);
-
-categories.forEach(([nom,montant])=>{
-const ligne=document.createElement("div");
-ligne.className="categorie-ligne";
-
-const titre=document.createElement("strong");
-titre.textContent=nom+" : "+formater(montant);
-
-const barre=document.createElement("div");
-barre.className="categorie-barre";
-
-const remplissage=document.createElement("div");
-remplissage.className="categorie-remplissage";
-remplissage.style.width=(montant/maximum*100)+"%";
-
-barre.appendChild(remplissage);
-ligne.append(titre,barre);
-zone.appendChild(ligne);
-});
-}
-function afficherCategoriesMois(){
-const zone=document.getElementById("categoriesMois");
-zone.innerHTML="";
-const mois=document.getElementById("moisActuel").value;
-const totaux={};
-
-operations.forEach(op=>{
-if(op.type!=="depense")return;
-const date=new Date(op.date);
-if(isNaN(date.getTime()))return;
-const cle=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
-if(cle!==mois)return;
-const categorie=op.categorie||"Non classée";
-totaux[categorie]=(totaux[categorie]||0)+op.montant;
-});
-
-const liste=Object.entries(totaux).sort((a,b)=>b[1]-a[1]);
-if(liste.length===0){
-zone.textContent="Aucune dépense pour ce mois.";
-return;
-}
-liste.forEach(([nom,montant])=>{
-const p=document.createElement("p");
-p.textContent=nom+" : "+formater(montant);
-zone.appendChild(p);
-});
-}
-function afficherHistorique(){
-const zone=document.getElementById("historique");
-const recherche=document.getElementById("recherche").value.trim().toLowerCase();
-zone.innerHTML="";
-
-const liste=operations.map((op,index)=>({op,index}))
-.filter(x=>(x.op.nom+" "+(x.op.categorie||"")).toLowerCase().includes(recherche))
-.reverse();
-
-if(liste.length===0){
-zone.textContent=operations.length===0?"Aucune opération.":"Aucun résultat.";
-return;
-}
-
-liste.forEach(({op,index})=>{
-const ligne=document.createElement("div");
-ligne.className="ligne";
-
-const titre=document.createElement("strong");
-titre.textContent=(op.type==="revenu"?"💰 Revenu : ":"💸 Dépense : ")+op.nom;
-
-const montant=document.createElement("p");
-montant.textContent=formater(op.montant);
-
-const categorie=document.createElement("small");
-if(op.type==="depense"){
-categorie.textContent="Catégorie : "+(op.categorie||"Non classée");
-}
-
-const date=document.createElement("small");
-const d=new Date(op.date);
-date.textContent=isNaN(d.getTime())?"Date inconnue":d.toLocaleString("fr-FR");
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const b1=document.createElement("button");
-b1.className="modifier";
-b1.textContent="✏️ Modifier";
-b1.onclick=()=>modifier(index);
-
-const b2=document.createElement("button");
-b2.className="supprimer";
-b2.textContent="🗑️ Supprimer";
-b2.onclick=()=>supprimer(index);
-
-actions.append(b1,b2);
-ligne.append(titre,montant,categorie,date,actions);
-zone.appendChild(ligne);
-});
-}
-
-function sauvegarderFichier(){
-const donnees={
-soldeInitial:SOLDE_INITIAL,
-operations:operations,
-dateSauvegarde:new Date().toISOString()
-};
-
-const blob=new Blob([JSON.stringify(donnees,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const lien=document.createElement("a");
-lien.href=url;
-lien.download="MONEY-WORLD-SAUVEGARDE.json";
-document.body.appendChild(lien);
-lien.click();
-lien.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function restaurerSauvegarde(event){
-const fichier=event.target.files[0];
-if(!fichier)return;
-
-const lecteur=new FileReader();
-
-lecteur.onload=function(e){
-try{
-const donnees=JSON.parse(e.target.result);
-const liste=Array.isArray(donnees)?donnees:(donnees.operations||donnees["opérations"]);
-
-if(!Array.isArray(liste))throw new Error("Sauvegarde invalide");
-
-const nouvelles=liste.map(normaliserOperation);
-
-if(!confirm("Remplacer les opérations actuelles par cette sauvegarde ?"))return;
-
-const anciennes=operations;
-operations=nouvelles;
-
-if(!sauvegarder()){
-operations=anciennes;
-return;
-}
-
-afficher();
-alert("Sauvegarde restaurée avec succès !");
-}catch(erreur){
-alert("Fichier de sauvegarde invalide.");
-}
-};
-
-lecteur.onerror=()=>alert("Impossible de lire ce fichier.");
-lecteur.readAsText(fichier);
-event.target.value="";
-}
-
-function exporterPDF(){
-let revenus=0,depenses=0;
-
-operations.forEach(op=>{
-if(op.type==="revenu")revenus+=op.montant;
-if(op.type==="depense")depenses+=op.montant;
-});
-
-const fenetre=window.open("","_blank");
-if(!fenetre){
-alert("Autorise les fenêtres pop-up pour télécharger le rapport.");
-return;
-}
-
-const doc=fenetre.document;
-const titre=doc.createElement("h1");
-titre.textContent="🌍 MONEY WORLD";
-
-const sousTitre=doc.createElement("h2");
-sousTitre.textContent="RAPPORT FINANCIER";
-
-const contenu=doc.createElement("div");
-contenu.append(titre,sousTitre);
-
-[
-"Date : "+new Date().toLocaleDateString("fr-FR"),
-"Solde initial : "+formater(SOLDE_INITIAL),
-"Total des revenus : "+formater(revenus),
-"Total des dépenses : "+formater(depenses),
-"Solde disponible : "+formater(SOLDE_INITIAL+revenus-depenses)
-].forEach(t=>{
-const p=doc.createElement("p");
-p.textContent=t;
-contenu.appendChild(p);
-});
-const h=doc.createElement("h2");
-const catTitre=doc.createElement("h2");
-catTitre.textContent="Dépenses par catégorie";
-contenu.appendChild(catTitre);
-
-const totauxCategories={};
-operations.forEach(op=>{
-if(op.type!=="depense")return;
-const categorie=op.categorie||"Non classée";
-totauxCategories[categorie]=(totauxCategories[categorie]||0)+op.montant;
-});
-
-Object.entries(totauxCategories).sort((a,b)=>b[1]-a[1]).forEach(([nom,montant])=>{
-const p=doc.createElement("p");
-p.textContent=nom+" : "+formater(montant);
-contenu.appendChild(p);
-});
-h.textContent="Historique des opérations";
-contenu.appendChild(h);
- 
-operations.forEach(op=>{
-const p=doc.createElement("p");
-p.textContent=(op.type==="revenu"?"Revenu : ":"Dépense : ")+op.nom
-+" - "+formater(op.montant)
-+(op.categorie?" - "+op.categorie:"");
-contenu.appendChild(p);
-});
-
-const style=doc.createElement("style");
-style.textContent="body{font-family:Arial;padding:25px;color:#222}h1{color:#087b50;text-align:center}p{padding:8px;border-bottom:1px solid #ddd}";
-doc.head.appendChild(style);
-doc.body.appendChild(contenu);
-doc.title="Rapport MONEY WORLD";
-doc.close();
-fenetre.onload=()=>{fenetre.focus();fenetre.print();};
-}
-
-const maintenant=new Date();
-document.getElementById("moisActuel").value=
-maintenant.getFullYear()+"-"+String(maintenant.getMonth()+1).padStart(2,"0");
-
-charger();
-afficher();
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function runAction(btnId,fn){const b=$(btnId);b.disabled=true;const old=b.textContent;b.textContent='Traitement…';hide('appMsg');try{await fn();await refresh();show('appMsg','Opération traitée avec succès.');}catch(e){show('appMsg',e.message||'Une erreur est survenue.',true)}finally{b.disabled=false;b.textContent=old}}
+$('signupBtn').onclick=async()=>{hide('authMsg');try{const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6)throw new Error('Entrez un e-mail valide et un mot de passe de 6 caractères minimum.');const {data,error}=await sb.auth.signUp({email,password});if(error)throw error;if(data.session){await start(data.session.user)}else show('authMsg','Compte créé. Consultez votre e-mail pour confirmer votre adresse, puis revenez vous connecter.')}catch(e){show('authMsg',e.message,true)}};
+$('loginBtn').onclick=async()=>{hide('authMsg');try{const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await start(data.user)}catch(e){show('authMsg',e.message,true)}};
+async function start(user){currentUser=user;$('authCard').classList.add('masque');$('app').classList.remove('masque');$('userEmail').textContent=user.email||'Compte connecté';try{await refresh();hide('appMsg')}catch(e){show('appMsg',e.message,true)}}
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();currentUser=null;$('app').classList.add('masque');$('authCard').classList.remove('masque')};
+$('incomeBtn').onclick=()=>runAction('incomeBtn',async()=>{const n=amount('incomeAmount'),d=$('incomeDesc').value.trim();if(!d)throw new Error('Ajoutez une description du revenu.');const {error}=await sb.rpc('money_add_income',{p_amount:n,p_description:d});if(error)throw error;$('incomeAmount').value='';$('incomeDesc').value=''});
+$('expenseBtn').onclick=()=>runAction('expenseBtn',async()=>{const n=amount('expenseAmount'),d=$('expenseDesc').value.trim(),c=$('expenseCategory').value;if(!d)throw new Error('Ajoutez une description de la dépense.');const {error}=await sb.rpc('money_add_expense',{p_amount:n,p_description:d,p_category:c});if(error)throw error;$('expenseAmount').value='';$('expenseDesc').value=''});
+$('transferBtn').onclick=()=>runAction('transferBtn',async()=>{const receiver=$('receiverId').value.trim(),n=amount('transferAmount');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(receiver))throw new Error('L’identifiant du destinataire doit être un UUID valide.');if(receiver===currentUser.id)throw new Error('Vous ne pouvez pas vous transférer de l’argent à vous-même.');const {error}=await sb.rpc('money_transfer',{p_receiver:receiver,p_amount:n});if(error)throw error;$('transferAmount').value=''});
+$('exportBtn').onclick=()=>download('money-world-historique.json',JSON.stringify({exported_at:new Date().toISOString(),wallet,transactions},null,2));
+$('printBtn').onclick=()=>window.print();
+$('oldExportBtn').onclick=()=>{const raw=localStorage.getItem('moneyWorldOperations');if(!raw){show('appMsg','Aucune ancienne sauvegarde locale trouvée sur cet appareil.');return}download('money-world-ancienne-sauvegarde.json',raw);show('appMsg','Ancienne sauvegarde téléchargée. Elle reste également conservée sur cet appareil.')};
+sb.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)});
+sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null;$('app').classList.add('masque');$('authCard').classList.remove('masque')}});
 </script>
 </body>
 </html>

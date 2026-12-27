@@ -7,7 +7,7 @@
 <title>MONEY WORLD</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:14px;color:#1e293b;font-size:17px}.container{max-width:720px;margin:auto}.entete{background:linear-gradient(135deg,#064e3b,#10a66b);color:white;padding:24px 16px;border-radius:20px;text-align:center}.entete h1{margin:0;font-size:29px}.entete p{color:#e1ffed;margin-bottom:0}.carte{background:white;padding:18px;margin:14px 0;border-radius:16px;box-shadow:0 3px 12px #0000000d}h2{font-size:21px;margin:0 0 14px}.solde-carte{background:#087b50;color:white;text-align:center}.solde-carte h2{color:white}.solde{font-size:32px;font-weight:bold;margin:13px 0}.resume{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resume-carte{padding:15px;border-radius:14px;background:#f0fdf4}.resume-carte strong{display:block;font-size:21px;margin-top:7px}.revenu{color:#087b50}.depense{color:#c2410c}label{display:block;font-weight:bold;margin:12px 0 6px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:17px}button{border:0;background:#087b50;color:white;font-weight:bold;margin-top:12px;cursor:pointer}button.secondaire{background:#334155}button.danger{background:#b91c1c}.ligne{display:grid;grid-template-columns:1fr 1fr;gap:10px}.message{padding:12px;border-radius:10px;background:#ecfdf5;margin:10px 0;white-space:pre-wrap}.erreur{background:#fee2e2;color:#991b1b}.petit{font-size:14px;color:#64748b;line-height:1.5}.operation{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0}.operation:last-child{border:0}.operation small{display:block;color:#64748b;margin-top:4px}.montant{font-weight:bold;white-space:nowrap}.masque{display:none}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{margin:0}@media(max-width:430px){body{padding:9px}.carte{padding:15px}.ligne{grid-template-columns:1fr}.solde{font-size:28px}}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:14px;color:#1e293b;font-size:17px}.container{max-width:720px;margin:auto}.entete{background:linear-gradient(135deg,#064e3b,#10a66b);color:white;padding:24px 16px;border-radius:20px;text-align:center}.entete h1{margin:0;font-size:29px}.entete p{color:#e1ffed;margin-bottom:0}.carte{background:white;padding:18px;margin:14px 0;border-radius:16px;box-shadow:0 3px 12px #0000000d}h2{font-size:21px;margin:0 0 14px}.solde-carte{background:#087b50;color:white;text-align:center}.solde-carte h2{color:white}.solde{font-size:32px;font-weight:bold;margin:13px 0}.resume{display:grid;grid-template-columns:1fr 1fr;gap:10px}.resume-carte{padding:15px;border-radius:14px;background:#f0fdf4}.resume-carte strong{display:block;font-size:21px;margin-top:7px}.revenu{color:#087b50}.depense{color:#c2410c}label{display:block;font-weight:bold;margin:12px 0 6px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #cbd5e1;font-size:17px}button{border:0;background:#087b50;color:white;font-weight:bold;margin-top:12px;cursor:pointer}button.secondaire{background:#334155}button.danger{background:#b91c1c}.ligne{display:grid;grid-template-columns:1fr 1fr;gap:10px}.message{padding:12px;border-radius:10px;background:#ecfdf5;margin:10px 0;white-space:pre-wrap}.erreur{background:#fee2e2;color:#991b1b}.petit{font-size:14px;color:#64748b;line-height:1.5}.operation{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0}.operation:last-child{border:0}.operation small{display:block;color:#64748b;margin-top:4px}.beneficiaire{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2e8f0}.beneficiaire:last-child{border:0}.beneficiaire button{width:auto;margin:0;padding:8px 12px;font-size:14px;background:#b91c1c}.montant{font-weight:bold;white-space:nowrap}.masque{display:none}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{margin:0}@media(max-width:430px){body{padding:9px}.carte{padding:15px}.ligne{grid-template-columns:1fr}.solde{font-size:28px}}
 @media print{body{background:white}.no-print,#authCard,#formsCard{display:none!important}.carte{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
@@ -38,9 +38,17 @@
 <label>Description</label><input id="expenseDesc" maxlength="180" placeholder="Détail de la dépense">
 <button id="expenseBtn">Enregistrer la dépense</button>
 <hr style="border:0;border-top:1px solid #e2e8f0;margin:22px 0">
+<h2>👥 Mon carnet de bénéficiaires</h2>
+<p class="petit">Ajoutez une personne une seule fois avec son identifiant MONEY WORLD (UUID) et un nom facile à reconnaître. Demandez son identifiant directement à la personne et vérifiez-le avant tout transfert.</p>
+<label>Nom du bénéficiaire</label><input id="beneficiaryName" maxlength="80" placeholder="Ex. Aicha">
+<label>Identifiant MONEY WORLD du bénéficiaire (UUID)</label><input id="beneficiaryId" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<button id="addBeneficiaryBtn">Ajouter au carnet</button>
+<div id="beneficiaryMsg" class="message masque"></div>
+<div id="beneficiaryList"><p class="petit">Chargement du carnet…</p></div>
+<hr style="border:0;border-top:1px solid #e2e8f0;margin:22px 0">
 <h2>🔁 Transférer de l'argent</h2>
-<p class="petit">Saisissez l'identifiant UUID Supabase du destinataire. Vérifiez-le avec lui avant tout transfert.</p>
-<label>Identifiant UUID du destinataire</label><input id="receiverId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+<p class="petit">Choisissez un bénéficiaire enregistré. Vérifiez toujours son nom avant de confirmer.</p>
+<label>Bénéficiaire</label><select id="receiverId"><option value="">Choisissez un bénéficiaire</option></select>
 <label>Montant (FCFA)</label><input id="transferAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex. 5000">
 <button id="transferBtn">Effectuer le transfert</button>
 </section>
@@ -53,7 +61,7 @@
 const SUPABASE_URL='https://olvjnougfcgjcrfzidtk.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_VtGPEGAxEiVdC34coG6f8w_0SrAPXk-';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let currentUser=null, wallet=null, transactions=[];
+let currentUser=null, wallet=null, transactions=[], beneficiaries=[];
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('fr-FR').format(Number(n)||0)+' FCFA';
 function show(id,msg,error=false){const el=$(id);el.textContent=msg;el.classList.remove('masque','erreur');if(error)el.classList.add('erreur')}
@@ -62,18 +70,35 @@ function amount(id){const n=Number($(id).value);if(!Number.isSafeInteger(n)||n<=
 function dateLabel(s){return new Date(s).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}
 function download(name,data,type='application/json'){const blob=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 async function refresh(){
- const [w,t]=await Promise.all([
+ const [w,t,b]=await Promise.all([
   sb.from('money_wallets').select('user_id,balance,currency').eq('user_id',currentUser.id).single(),
-  sb.from('money_transactions').select('id,sender_id,receiver_id,amount,transaction_type,created_at,description,category').or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(500)
+  sb.from('money_transactions').select('id,sender_id,receiver_id,amount,transaction_type,created_at,description,category').or('sender_id.eq.'+currentUser.id+',receiver_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(500),
+  sb.from('money_beneficiaries').select('id,beneficiary_id,beneficiary_name').eq('user_id',currentUser.id).order('beneficiary_name',{ascending:true})
  ]);
  if(w.error)throw new Error('Portefeuille introuvable. Déconnectez-vous puis reconnectez-vous. Si le problème continue, vérifiez le déclencheur de création du portefeuille dans Supabase. '+w.error.message);
  if(t.error)throw new Error('Impossible de charger l’historique : '+t.error.message);
- wallet=w.data;transactions=t.data||[];
+ if(b.error)throw new Error('Impossible de charger le carnet de bénéficiaires : '+b.error.message);
+ wallet=w.data;transactions=t.data||[];beneficiaries=b.data||[];
  $('balance').textContent=money(wallet.balance);
  let inc=0,exp=0;
  transactions.forEach(x=>{if(x.transaction_type==='income')inc+=Number(x.amount);if(x.transaction_type==='expense')exp+=Number(x.amount)});
  $('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);
- renderHistory();
+ renderHistory();renderBeneficiaries();
+}
+function renderBeneficiaries(){
+ const select=$('receiverId'),previous=select.value;
+ select.innerHTML='<option value="">Choisissez un bénéficiaire</option>'+beneficiaries.map(x=>'<option value="'+escapeHtml(x.beneficiary_id)+'">'+escapeHtml(x.beneficiary_name)+'</option>').join('');
+ if(beneficiaries.some(x=>x.beneficiary_id===previous))select.value=previous;
+ const box=$('beneficiaryList');
+ if(!beneficiaries.length){box.innerHTML='<p class="petit">Votre carnet est vide. Ajoutez votre premier bénéficiaire ci-dessus.</p>';return}
+ box.innerHTML=beneficiaries.map(x=>'<div class="beneficiaire"><div><strong>'+escapeHtml(x.beneficiary_name)+'</strong><div class="petit">'+escapeHtml(x.beneficiary_id)+'</div></div><button type="button" data-delete-beneficiary="'+escapeHtml(x.id)+'">Supprimer</button></div>').join('');
+ box.querySelectorAll('[data-delete-beneficiary]').forEach(btn=>btn.onclick=()=>deleteBeneficiary(btn.dataset.deleteBeneficiary));
+}
+async function deleteBeneficiary(id){
+ if(!confirm('Supprimer ce bénéficiaire du carnet ? Les anciens transferts seront conservés.'))return;
+ const {error}=await sb.from('money_beneficiaries').delete().eq('id',id).eq('user_id',currentUser.id);
+ if(error){show('beneficiaryMsg','Suppression impossible : '+error.message,true);return}
+ show('beneficiaryMsg','Bénéficiaire supprimé du carnet.');await refresh();
 }
 function renderHistory(){
  const box=$('history');
@@ -93,7 +118,27 @@ async function start(user){currentUser=user;$('authCard').classList.add('masque'
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();currentUser=null;$('app').classList.add('masque');$('authCard').classList.remove('masque')};
 $('incomeBtn').onclick=()=>runAction('incomeBtn',async()=>{const n=amount('incomeAmount'),d=$('incomeDesc').value.trim();if(!d)throw new Error('Ajoutez une description du revenu.');const {error}=await sb.rpc('money_add_income',{p_amount:n,p_description:d});if(error)throw error;$('incomeAmount').value='';$('incomeDesc').value=''});
 $('expenseBtn').onclick=()=>runAction('expenseBtn',async()=>{const n=amount('expenseAmount'),d=$('expenseDesc').value.trim(),c=$('expenseCategory').value;if(!d)throw new Error('Ajoutez une description de la dépense.');const {error}=await sb.rpc('money_add_expense',{p_amount:n,p_description:d,p_category:c});if(error)throw error;$('expenseAmount').value='';$('expenseDesc').value=''});
-$('transferBtn').onclick=()=>runAction('transferBtn',async()=>{const receiver=$('receiverId').value.trim(),n=amount('transferAmount');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(receiver))throw new Error('L’identifiant du destinataire doit être un UUID valide.');if(receiver===currentUser.id)throw new Error('Vous ne pouvez pas vous transférer de l’argent à vous-même.');const {error}=await sb.rpc('money_transfer',{p_receiver:receiver,p_amount:n});if(error)throw error;$('transferAmount').value=''});
+$('addBeneficiaryBtn').onclick=async()=>{
+ hide('beneficiaryMsg');const btn=$('addBeneficiaryBtn'),old=btn.textContent;btn.disabled=true;btn.textContent='Ajout…';
+ try{
+  const name=$('beneficiaryName').value.trim(),id=$('beneficiaryId').value.trim();
+  if(!name)throw new Error('Entrez le nom du bénéficiaire.');
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))throw new Error('Entrez un UUID MONEY WORLD valide.');
+  if(id===currentUser.id)throw new Error('Vous ne pouvez pas vous ajouter vous-même.');
+  const {error}=await sb.from('money_beneficiaries').insert({user_id:currentUser.id,beneficiary_id:id,beneficiary_name:name});
+  if(error){if(error.code==='23505')throw new Error('Cette personne est déjà dans votre carnet.');if(error.code==='23503')throw new Error('Cet identifiant ne correspond pas à un compte existant.');throw error;}
+  $('beneficiaryName').value='';$('beneficiaryId').value='';await refresh();show('beneficiaryMsg','Bénéficiaire ajouté avec succès.');
+ }catch(e){show('beneficiaryMsg',e.message||'Impossible d’ajouter ce bénéficiaire.',true)}
+ finally{btn.disabled=false;btn.textContent=old}
+};
+$('transferBtn').onclick=()=>runAction('transferBtn',async()=>{
+ const receiver=$('receiverId').value,n=amount('transferAmount');
+ if(!receiver)throw new Error('Choisissez un bénéficiaire dans votre carnet.');
+ const person=beneficiaries.find(x=>x.beneficiary_id===receiver);
+ if(!person)throw new Error('Ce bénéficiaire ne figure plus dans votre carnet. Actualisez la page.');
+ if(!confirm('Confirmer le transfert de '+money(n)+' à '+person.beneficiary_name+' ?'))return;
+ const {error}=await sb.rpc('money_transfer',{p_receiver:receiver,p_amount:n});if(error)throw error;$('transferAmount').value='';
+});
 $('exportBtn').onclick=()=>download('money-world-historique.json',JSON.stringify({exported_at:new Date().toISOString(),wallet,transactions},null,2));
 $('printBtn').onclick=()=>window.print();
 $('oldExportBtn').onclick=()=>{const raw=localStorage.getItem('moneyWorldOperations');if(!raw){show('appMsg','Aucune ancienne sauvegarde locale trouvée sur cet appareil.');return}download('money-world-ancienne-sauvegarde.json',raw);show('appMsg','Ancienne sauvegarde téléchargée. Elle reste également conservée sur cet appareil.')};

@@ -25,6 +25,20 @@
 <main id="app" class="masque">
 <section class="carte no-print"><div class="ligne"><div><strong id="userEmail"></strong><div class="petit">Compte MONEY WORLD connecté</div></div><button id="logoutBtn" class="danger">Déconnexion</button></div></section>
 <section class="carte solde-carte"><h2>💳 Mon solde disponible</h2><div class="solde" id="balance">— FCFA</div><div>Solde réel de votre portefeuille Supabase</div></section>
+<section class="carte no-print" id="depositCard">
+<h2>➕ Alimenter mon portefeuille</h2>
+<p class="petit">Préparez un dépôt en FCFA par Mobile Money. Les paiements réels ne sont pas encore activés : nous attendons la validation de CinetPay. Aucun argent ne sera débité ni ajouté avec ce formulaire.</p>
+<label>Montant du dépôt (FCFA)</label>
+<input id="depositAmount" type="number" min="100" step="1" inputmode="numeric" placeholder="Ex. 5000">
+<label>Moyen de paiement souhaité</label>
+<select id="depositMethod">
+<option value="orange_money">Orange Money</option>
+<option value="mtn_money">MTN Mobile Money</option>
+<option value="wave">Wave</option>
+</select>
+<button id="depositInfoBtn">Préparer mon dépôt</button>
+<div id="depositMsg" class="message masque" aria-live="polite"></div>
+</section>
 <section class="carte"><h2>📊 Vue d'ensemble</h2><div class="resume"><div class="resume-carte">💰 Revenus<strong class="revenu" id="incomeTotal">0 FCFA</strong></div><div class="resume-carte">💸 Dépenses<strong class="depense" id="expenseTotal">0 FCFA</strong></div></div><p class="petit">Les transferts entre portefeuilles sont affichés dans l'historique, mais ne sont pas comptés comme revenus ou dépenses.</p></section>
 <section class="carte no-print" id="formsCard">
 <h2>➕ Enregistrer un revenu</h2>
@@ -139,6 +153,7 @@ $('transferBtn').onclick=()=>runAction('transferBtn',async()=>{
  if(!confirm('Confirmer le transfert de '+money(n)+' à '+person.beneficiary_name+' ?'))return;
  const {error}=await sb.rpc('money_transfer',{p_receiver:receiver,p_amount:n});if(error)throw error;$('transferAmount').value='';
 });
+$('depositInfoBtn').onclick=()=>{try{const n=amount('depositAmount');if(n<100)throw new Error('Le dépôt minimum prévu est de 100 FCFA.');const names={orange_money:'Orange Money',mtn_money:'MTN Mobile Money',wave:'Wave'};show('depositMsg','Demande préparée : '+money(n)+' par '+names[$('depositMethod').value]+'. Les paiements réels ne sont pas encore disponibles. Attendez la validation de CinetPay ; aucun débit ni crédit de portefeuille n’a été effectué.');}catch(e){show('depositMsg',e.message,true)}};
 $('exportBtn').onclick=()=>download('money-world-historique.json',JSON.stringify({exported_at:new Date().toISOString(),wallet,transactions},null,2));
 $('printBtn').onclick=()=>window.print();
 $('oldExportBtn').onclick=()=>{const raw=localStorage.getItem('moneyWorldOperations');if(!raw){show('appMsg','Aucune ancienne sauvegarde locale trouvée sur cet appareil.');return}download('money-world-ancienne-sauvegarde.json',raw);show('appMsg','Ancienne sauvegarde téléchargée. Elle reste également conservée sur cet appareil.')};
